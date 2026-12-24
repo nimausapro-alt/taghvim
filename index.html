@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#26170e">
+<title>نیما تقویم‌دان | تقویم سه‌بعدی، تبدیل تاریخ، سن و ماشین حساب</title>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/vazirmatn/index.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --espresso:#26170e; --coffee:#3d2718; --mocha:#6b4527; --caramel:#a9713f; --latte:#c99a68;
+  --sand:#e7d3b0; --cream:#f7ead4; --vanilla:#fff6e6; --paper:#fffcf6; --ink:#2b1a10;
+  --red:#b8331c; --line:rgba(107,69,39,.16);
+  --sh1:0 2px 6px rgba(38,23,14,.08);
+  --sh2:0 22px 44px -24px rgba(38,23,14,.5),0 3px 10px rgba(38,23,14,.06);
+  --sh3:0 34px 64px -34px rgba(38,23,14,.62);
+  --r:22px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+  font-family:"Vazirmatn Variable","Vazirmatn",Tahoma,"Segoe UI",system-ui,sans-serif;
+  background:
+    radial-gradient(1200px 700px at 88% -12%, #ffe9c6 0%, transparent 58%),
+    radial-gradient(900px 600px at 4% 6%, #f4e3c7 0%, transparent 55%),
+    radial-gradient(1100px 900px at 50% 112%, #ecd9b8 0%, transparent 60%),
+    linear-gradient(180deg,#fff9ee 0%,#fbf1de 45%,#f6e7cd 100%);
+  background-attachment:fixed;
+  color:var(--ink);min-height:100vh;overflow-x:hidden;line-height:1.8;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--caramel);color:#fff8ec}
+button,input,select{font-family:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+a{color:inherit;text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:rgba(107,69,39,.07)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--latte),var(--caramel));border-radius:9px}
+
+/* ===== پس‌زمینهٔ سه‌بعدی (سبک و بدون پرپر) ===== */
+.space{position:fixed;inset:0;z-index:0;pointer-events:none;perspective:1200px;overflow:hidden;contain:strict}
+.space-inner{position:absolute;inset:-8%;transform-style:preserve-3d}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.26;
+  background-image:radial-gradient(rgba(107,69,39,.16) 1px,transparent 1px);background-size:28px 28px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 15%,transparent 72%);
+  mask-image:radial-gradient(ellipse at 50% 25%,#000 15%,transparent 72%)}
+.orb{position:fixed;border-radius:50%;z-index:0;pointer-events:none;opacity:.42}
+.orb.a{width:520px;height:520px;top:-180px;left:-140px;background:radial-gradient(circle,#e6b877 0%,transparent 68%)}
+.orb.b{width:620px;height:620px;bottom:-240px;right:-180px;background:radial-gradient(circle,#d9a86d 0%,transparent 68%)}
+.cube{position:absolute;transform-style:preserve-3d;will-change:transform;animation:spin var(--sp,34s) linear infinite}
+.cube .f{position:absolute;inset:0;border:1px solid rgba(169,113,63,.3);
+  background:linear-gradient(135deg,rgba(255,248,236,.26),rgba(169,113,63,.1));
+  box-shadow:inset 0 0 40px rgba(255,248,236,.18);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+@keyframes spin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(169,113,63,.2);will-change:transform;
+  animation:rspin var(--sp,60s) linear infinite}
+@keyframes rspin{from{transform:rotateX(74deg) rotateZ(0)}to{transform:rotateX(74deg) rotateZ(360deg)}}
+.pyr{position:absolute;width:0;height:0;border-left:42px solid transparent;border-right:42px solid transparent;
+  border-bottom:74px solid rgba(201,154,104,.16)}
+
+/* ===== NAV ===== */
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:99;
+  background:linear-gradient(90deg,var(--latte),var(--caramel),var(--mocha))}
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:60;width:min(1240px,calc(100% - 24px));
+  display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:20px;
+  background:linear-gradient(160deg,#2b1a10f2,#3d2718f2);
+  border:1px solid rgba(233,209,170,.22);
+  box-shadow:0 18px 40px -18px rgba(38,23,14,.85),inset 0 1px 0 rgba(255,240,214,.18)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--vanilla);font-weight:900;font-size:17px;letter-spacing:-.4px}
+.logo-cube{width:24px;height:24px;position:relative;transform-style:preserve-3d;animation:spin 18s linear infinite;flex:none;will-change:transform}
+.logo-cube i{position:absolute;inset:0;border:1px solid rgba(255,232,196,.65);background:rgba(201,154,104,.34);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.logo-cube i:nth-child(1){transform:translateZ(12px)}.logo-cube i:nth-child(2){transform:rotateY(180deg) translateZ(12px)}
+.logo-cube i:nth-child(3){transform:rotateY(90deg) translateZ(12px)}.logo-cube i:nth-child(4){transform:rotateY(-90deg) translateZ(12px)}
+.logo-cube i:nth-child(5){transform:rotateX(90deg) translateZ(12px)}.logo-cube i:nth-child(6){transform:rotateX(-90deg) translateZ(12px)}
+.nlinks{display:flex;gap:3px;margin-inline-start:auto;flex-wrap:wrap}
+.nlinks a{padding:8px 12px;border-radius:12px;color:#e8d5b6;font-size:13.5px;font-weight:700;transition:background .2s,color .2s}
+.nlinks a:hover{color:#fff;background:rgba(255,235,200,.13)}
+.nlinks a.act{color:#2b1a10;background:linear-gradient(180deg,#f4dcb4,#dcb884);box-shadow:0 4px 0 #a9814f}
+.today-chip{display:flex;flex-direction:column;align-items:center;line-height:1.3;padding:5px 13px;border-radius:14px;
+  background:rgba(255,240,214,.1);border:1px solid rgba(255,235,200,.18);color:var(--vanilla);font-size:11px}
+.today-chip b{font-size:14px;font-weight:900;color:#ffd9a3}
+@media(max-width:1180px){.nlinks{display:none}}
+
+/* ===== LAYOUT ===== */
+main{position:relative;z-index:2}
+.wrap{width:min(1240px,calc(100% - 28px));margin-inline:auto}
+section{padding:64px 0}
+.sec-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:32px;flex-wrap:wrap}
+.sec-badge{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;font-size:26px;flex:none;
+  background:linear-gradient(160deg,#5d3a20,#2f1c10);color:#ffd9a3;
+  box-shadow:0 10px 0 #7d5330,0 22px 32px -16px rgba(38,23,14,.6),inset 0 1px 0 rgba(255,225,180,.3)}
+.sec-head h2{font-size:clamp(25px,4vw,38px);font-weight:900;letter-spacing:-1.1px;line-height:1.3}
+.sec-head p{color:#7c5b3c;font-size:14.5px;max-width:68ch;margin-top:4px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:900;letter-spacing:2.4px;
+  color:var(--caramel);margin-bottom:8px}
+.kicker::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,var(--caramel),transparent)}
+.card3d{position:relative;background:linear-gradient(158deg,var(--paper) 0%,var(--vanilla) 55%,var(--cream) 100%);
+  border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh2);transition:box-shadow .3s}
+.card3d:hover{box-shadow:var(--sh3)}
+/* اسکرول ریویل بدون مخفی‌سازی محتوا (هرگز خالی نمی‌ماند) */
+.reveal{transform:translateY(26px);transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{transform:none}
+.btn3d{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:15px;
+  font-weight:800;font-size:15px;color:#3a2213;background:linear-gradient(180deg,#fff6e4,#ecd6b2);
+  border:1px solid rgba(107,69,39,.22);
+  box-shadow:0 5px 0 #cda878,0 14px 22px -12px rgba(38,23,14,.55),inset 0 1px 0 #fff;
+  transition:transform .08s,box-shadow .08s,background .2s}
+.btn3d:hover{background:linear-gradient(180deg,#fffaf0,#f0dcbc)}
+.btn3d:active{transform:translateY(5px);box-shadow:0 0 0 #cda878,0 6px 12px -8px rgba(38,23,14,.5),inset 0 1px 0 #fff}
+.btn3d.dark{color:#ffe9c9;background:linear-gradient(180deg,#5c3a21,#331e10);border-color:#241509;
+  box-shadow:0 5px 0 #1d1108,0 14px 22px -12px rgba(38,23,14,.8),inset 0 1px 0 rgba(255,220,170,.22)}
+.btn3d.dark:active{box-shadow:0 0 0 #1d1108,0 6px 12px -8px rgba(0,0,0,.5)}
+.btn3d.sm{padding:9px 15px;font-size:13px;border-radius:12px;box-shadow:0 4px 0 #cda878,0 9px 14px -10px rgba(38,23,14,.45)}
+.btn3d.sm:active{transform:translateY(4px);box-shadow:0 0 0 #cda878}
+
+/* ===== HERO ===== */
+.hero{position:relative;z-index:2;padding:140px 0 26px}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:38px;align-items:center}
+@media(max-width:1000px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(36px,6.6vw,70px);font-weight:900;line-height:1.14;letter-spacing:-2px}
+.hero h1 span{background:linear-gradient(180deg,#a9713f,#3d2718);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin-top:16px;font-size:16.5px;color:#6f4f33;max-width:56ch}
+.hero-cta{display:flex;gap:13px;margin-top:26px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px;margin-top:32px}
+.stat{padding:13px 15px;border-radius:16px;background:rgba(255,252,246,.8);border:1px solid var(--line);
+  box-shadow:var(--sh1);transition:transform .25s ease,box-shadow .25s ease}
+.stat:hover{transform:translateY(-5px);box-shadow:var(--sh2)}
+.stat b{display:block;font-size:23px;font-weight:900;color:var(--mocha);letter-spacing:-.6px;line-height:1.2}
+.stat small{display:block;color:#8a6a48;font-size:11.5px;font-weight:700}
+.stat em{font-style:normal;font-size:10.5px;color:#b09372;font-weight:700}
+.stage{position:relative;height:430px;perspective:1000px;display:grid;place-items:center}
+.stage-cube{width:186px;height:186px;position:relative;transform-style:preserve-3d;will-change:transform;
+  animation:hspin 34s linear infinite}
+@keyframes hspin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.stage-cube .fc{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;
+  border:1px solid rgba(255,238,210,.4);background:linear-gradient(140deg,#5d3a20,#26170e);
+  box-shadow:inset 0 0 60px rgba(255,190,120,.16);color:#ffd9a3;text-align:center;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.stage-cube .fc b{font-size:52px;font-weight:900;line-height:1;display:block}
+.stage-cube .fc small{font-size:13px;opacity:.82;margin-top:5px;display:block}
+.f1{transform:translateZ(93px)}.f2{transform:rotateY(180deg) translateZ(93px)}
+.f3{transform:rotateY(90deg) translateZ(93px)}.f4{transform:rotateY(-90deg) translateZ(93px)}
+.f5{transform:rotateX(90deg) translateZ(93px)}.f6{transform:rotateX(-90deg) translateZ(93px)}
+.stage-ring{position:absolute;border-radius:50%;border:1.5px dashed rgba(169,113,63,.34);pointer-events:none}
+.r1{width:320px;height:320px;animation:rspin 70s linear infinite;will-change:transform}
+.r2{width:412px;height:412px;border-style:solid;border-color:rgba(169,113,63,.14)}
+.chip3d{position:absolute;padding:9px 15px;border-radius:14px;background:linear-gradient(180deg,#fff8ea,#eedcbc);
+  border:1px solid rgba(107,69,39,.2);box-shadow:0 9px 18px -10px rgba(38,23,14,.6),inset 0 1px 0 #fff;
+  font-size:12.5px;font-weight:800;color:#4a2f1d}
+
+/* ===== CLOCK ===== */
+.clock-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+@media(max-width:1000px){.clock-grid{grid-template-columns:1fr}}
+.clockwrap{padding:26px;display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
+.clock3d{perspective:900px}
+.face{position:relative;width:224px;height:224px;border-radius:50%;
+  background:linear-gradient(150deg,#fffaf0,#efdcba);border:1px solid rgba(107,69,39,.22);
+  box-shadow:0 26px 46px -22px rgba(38,23,14,.7),inset 0 2px 0 #fff,inset 0 -16px 32px rgba(107,69,39,.14);
+  transform:rotateY(-8deg) rotateX(5deg)}
+.face::before{content:"";position:absolute;inset:15px;border-radius:50%;
+  background:repeating-conic-gradient(from -1.3deg,rgba(107,69,39,.45) 0deg 2.6deg,transparent 2.6deg 30deg);
+  -webkit-mask:radial-gradient(circle,transparent 80%,#000 81%);mask:radial-gradient(circle,transparent 80%,#000 81%)}
+.face::after{content:"نیما";position:absolute;top:29%;left:0;right:0;text-align:center;font-size:12px;font-weight:900;color:var(--caramel);letter-spacing:1px}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:99px}
+.hand.h{width:8px;height:25%;margin-left:-4px;background:linear-gradient(180deg,#8a5a2e,#3d2718);z-index:3}
+.hand.m{width:5px;height:34%;margin-left:-2.5px;background:linear-gradient(180deg,#c99a68,#6b4527);z-index:4}
+.hand.s{width:2px;height:39%;margin-left:-1px;background:var(--red);z-index:5}
+.pin{position:absolute;top:50%;left:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,#ffd79a,#6b4527);z-index:6;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.digi{display:flex;gap:7px;align-items:center;direction:ltr}
+.dbox{padding:13px 8px;border-radius:16px;background:linear-gradient(180deg,#4a2e1a,#26170e);color:#ffd79a;
+  font-size:32px;font-weight:900;min-width:70px;text-align:center;position:relative;overflow:hidden;
+  box-shadow:0 8px 0 #1b0f06,0 18px 26px -16px rgba(38,23,14,.8),inset 0 1px 0 rgba(255,220,170,.22)}
+.dbox::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.45)}
+.dbox small{display:block;font-size:9px;letter-spacing:1px;color:#a98a63;margin-top:2px;font-weight:700}
+.dsep{font-size:26px;font-weight:900;color:var(--caramel)}
+.dates3{display:flex;flex-direction:column;gap:8px;min-width:210px}
+.dline{padding:9px 13px;border-radius:12px;background:rgba(255,252,246,.92);border:1px solid var(--line);font-size:13px;font-weight:700;color:#5c3d24}
+.dline em{font-style:normal;color:#a2875f;font-size:11px;margin-inline-end:6px;font-weight:800}
+.tools3{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:20px;margin-top:22px}
+.tool{padding:22px}
+.tool h3{font-size:15px;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:var(--coffee)}
+.bigtime{font-size:32px;font-weight:900;letter-spacing:-1px;color:var(--coffee);text-align:center;
+  padding:14px;border-radius:16px;background:linear-gradient(180deg,#fff8ea,#f0dfc0);border:1px solid var(--line);
+  box-shadow:inset 0 3px 8px rgba(107,69,39,.12);direction:ltr;margin-bottom:14px}
+.laprow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-radius:11px;
+  background:rgba(255,252,246,.92);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:#6b4527;margin-bottom:6px}
+.laprow b{color:var(--coffee);direction:ltr}
+.laprow em{font-style:normal;color:#b09372;font-size:11px;direction:ltr}
+.laps{max-height:150px;overflow-y:auto;margin-top:10px}
+.tmbox{position:relative;display:grid;place-items:center;margin-bottom:12px}
+.tmbox svg{width:150px;height:150px}
+.tbg{fill:none;stroke:rgba(107,69,39,.14);stroke-width:9}
+.tfg{fill:none;stroke:#b8793a;stroke-width:9;stroke-linecap:round;stroke-dasharray:327;
+  transform:rotate(-90deg);transform-origin:60px 60px}
+.tmtime{position:absolute;font-size:26px;font-weight:900;color:var(--coffee);direction:ltr}
+.tmbox.done .tfg{stroke:var(--red)}
+.tmbox.done .tmtime{color:var(--red)}
+.nzgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nzcell{padding:10px 4px;border-radius:14px;background:linear-gradient(180deg,#4a2e1a,#26170e);color:#ffd79a;text-align:center;
+  box-shadow:0 5px 0 #1b0f06,inset 0 1px 0 rgba(255,220,170,.22)}
+.nzcell b{display:block;font-size:24px;font-weight:900;line-height:1.2}
+.nzcell small{font-size:10px;color:#a98a63;font-weight:700}
+.presets{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.pill-btn{padding:7px 13px;border-radius:11px;font-size:12px;font-weight:800;color:#6b4527;
+  background:linear-gradient(180deg,#fff8ea,#eedcbc);border:1px solid rgba(107,69,39,.18);
+  box-shadow:0 3px 0 #cda878;transition:transform .08s,box-shadow .08s}
+.pill-btn:active{transform:translateY(3px);box-shadow:0 0 0 #cda878}
+
+/* ===== CALC ===== */
+.calc-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
+@media(max-width:940px){.calc-grid{grid-template-columns:1fr}}
+.calc-body{padding:20px}
+.calc-shell{position:relative;border-radius:20px;padding:18px;background:linear-gradient(160deg,#4a2e1a,#26170e 72%);
+  box-shadow:0 24px 46px -22px rgba(38,23,14,.85),inset 0 1px 0 rgba(255,220,170,.18),0 6px 0 #1b0f06}
+.calc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;color:#e8cfa8;font-size:11.5px;font-weight:700;gap:10px;flex-wrap:wrap}
+.dotrow{display:flex;gap:6px}.dotrow i{width:9px;height:9px;border-radius:50%;background:#7a5330}
+.dotrow i:nth-child(1){background:#b8331c}.dotrow i:nth-child(2){background:#c99a68}
+.screen{border-radius:16px;padding:16px;background:linear-gradient(180deg,#1c1008,#2e1c10);
+  box-shadow:inset 0 4px 14px rgba(0,0,0,.7),0 1px 0 rgba(255,220,170,.14);margin-bottom:15px;min-height:114px;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:5px;overflow:hidden}
+.expr{font-size:14px;color:#a98a63;min-height:22px;word-break:break-all;direction:ltr;width:100%}
+.result{font-size:clamp(30px,6vw,44px);font-weight:900;color:#ffe6bd;letter-spacing:-1.2px;direction:ltr;
+  word-break:break-all;line-height:1.15;width:100%;text-align:left}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.keys.sci{grid-template-columns:repeat(6,1fr);margin-bottom:10px}
+.key{height:58px;border-radius:14px;font-size:19px;font-weight:900;color:#3a2213;
+  background:linear-gradient(180deg,#fffaef,#ecd8b6);border:1px solid rgba(255,240,214,.4);
+  box-shadow:0 5px 0 #b98f5c,0 12px 18px -10px rgba(0,0,0,.8),inset 0 1px 0 #fff;
+  transition:transform .07s,box-shadow .07s;display:grid;place-items:center}
+.key:active,.key.hit{transform:translateY(5px);box-shadow:0 0 0 #b98f5c,0 5px 10px -6px rgba(0,0,0,.7),inset 0 1px 0 #fff}
+.key.op{color:#ffe6bd;background:linear-gradient(180deg,#8a5a2e,#5c3a21);
+  box-shadow:0 5px 0 #38220f,0 12px 18px -10px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,220,170,.3)}
+.key.op:active,.key.op.hit{box-shadow:0 0 0 #38220f,0 5px 10px -6px rgba(0,0,0,.7)}
+.key.eq{color:#2b1a10;background:linear-gradient(180deg,#ffd79a,#e0a95e);box-shadow:0 5px 0 #a97a34,0 12px 18px -10px rgba(0,0,0,.85),inset 0 1px 0 #fff}
+.key.eq:active,.key.eq.hit{box-shadow:0 0 0 #a97a34,0 5px 10px -6px rgba(0,0,0,.7)}
+.key.danger{color:#ffdcd2;background:linear-gradient(180deg,#c04a2c,#8d2f18);
+  box-shadow:0 5px 0 #5c1d0d,0 12px 18px -10px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,180,160,.35)}
+.key.danger:active,.key.danger.hit{box-shadow:0 0 0 #5c1d0d,0 5px 10px -6px rgba(0,0,0,.7)}
+.keys.sci .key{height:46px;font-size:14px}
+.calc-tools{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.tgl{padding:8px 13px;border-radius:12px;font-size:12.5px;font-weight:800;color:#e8cfa8;
+  background:rgba(255,235,200,.1);border:1px solid rgba(255,220,170,.2);
+  box-shadow:0 4px 0 rgba(0,0,0,.3);transition:transform .08s,box-shadow .08s,background .2s}
+.tgl:hover{background:rgba(255,235,200,.2)}
+.tgl:active{transform:translateY(4px);box-shadow:0 0 0 rgba(0,0,0,.3)}
+.tgl.on{background:linear-gradient(180deg,#ffd79a,#dfa657);color:#2b1a10;border-color:transparent;box-shadow:0 4px 0 #a97a34}
+.hist{padding:20px;display:flex;flex-direction:column;max-height:620px}
+.hist h3{font-size:15.5px;font-weight:900;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.hist-list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1;min-height:120px}
+.hist-item{padding:10px 13px;border-radius:13px;background:rgba(255,252,246,.92);border:1px solid var(--line);
+  cursor:pointer;transition:border-color .2s,background .2s;text-align:left;direction:ltr}
+.hist-item:hover{border-color:var(--latte);background:#fff}
+.hist-item .he{font-size:12px;color:#96754f;word-break:break-all}
+.hist-item .hr{font-size:18px;font-weight:900;color:var(--mocha);word-break:break-all}
+.empty{color:#a2875f;font-size:13px;text-align:center;padding:24px 10px;line-height:2}
+
+/* ===== CALENDAR ===== */
+.cal-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+@media(max-width:1040px){.cal-layout{grid-template-columns:1fr}}
+.cal-main{padding:22px}
+.cal-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.cal-title{display:flex;flex-direction:column;margin-inline-end:auto}
+.cal-title b{font-size:clamp(23px,3.6vw,32px);font-weight:900;letter-spacing:-1.1px;color:var(--coffee);line-height:1.3}
+.cal-title span{font-size:12px;color:#8a6a48;font-weight:600}
+.nav-btns{display:flex;gap:7px;align-items:center}
+.rnd{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:17px;color:#4a2f1d;
+  background:linear-gradient(180deg,#fff8ea,#eedcbc);border:1px solid rgba(107,69,39,.2);
+  box-shadow:0 4px 0 #cda878,0 10px 16px -10px rgba(38,23,14,.5),inset 0 1px 0 #fff;transition:transform .08s,box-shadow .08s}
+.rnd:active{transform:translateY(4px);box-shadow:0 0 0 #cda878}
+.rnd.wide{width:auto;padding:0 14px;font-size:13px;font-weight:900}
+.sel{padding:9px 11px;border-radius:12px;background:#fffaf0;border:1px solid var(--line);font-weight:800;font-size:13.5px;
+  box-shadow:inset 0 2px 5px rgba(107,69,39,.08);outline:none;cursor:pointer}
+.sel:focus{border-color:var(--caramel)}
+.wkrow{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:7px}
+.wkrow div{text-align:center;font-size:12px;font-weight:900;color:#9a7a53;padding:5px 0}
+.wkrow div:last-child{color:var(--red)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.day{position:relative;aspect-ratio:1/.95;border-radius:15px;padding:7px 8px;cursor:pointer;overflow:hidden;
+  background:linear-gradient(165deg,#fffcf6,#f6e8cf);border:1px solid rgba(107,69,39,.13);
+  box-shadow:0 3px 0 rgba(205,168,120,.55),0 8px 14px -10px rgba(38,23,14,.45);
+  transition:transform .16s ease,box-shadow .16s ease;
+  display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.day:hover{transform:translateY(-5px);z-index:5;box-shadow:0 8px 0 rgba(205,168,120,.5),0 18px 26px -14px rgba(38,23,14,.55)}
+.day .dn{font-size:19px;font-weight:900;color:var(--coffee);line-height:1.15}
+.day .gd{position:absolute;top:6px;left:8px;font-size:10px;font-weight:800;color:#b09372}
+.day.hol{background:linear-gradient(165deg,#fff1ea,#ffd9cd);border-color:rgba(184,51,28,.3)}
+.day.hol .dn{color:var(--red)}
+.day.other{background:rgba(240,228,208,.35);box-shadow:none;border-style:dashed;cursor:default}
+.day.other:hover{transform:none;box-shadow:none}
+.day.today{background:linear-gradient(165deg,#6b4527,#3d2718);border-color:#26170e;
+  box-shadow:0 5px 0 #1b0f06,0 16px 26px -14px rgba(38,23,14,.8)}
+.day.today .dn{color:#ffe0b0}.day.today .gd{color:#c9a377}
+.day.sel{background:linear-gradient(165deg,#e0a95e,#b8793a);border-color:#8a5a2e;
+  box-shadow:0 5px 0 #7d5227,0 18px 28px -14px rgba(38,23,14,.7)}
+.day.sel .dn,.day.sel .gd{color:#fff6e6}
+.day .dots{display:flex;gap:3px;margin-top:auto}
+.day .dots i{width:6px;height:6px;border-radius:50%;background:var(--caramel)}
+.day.hol .dots i{background:var(--red)}
+.day.today .dots i,.day.sel .dots i{background:#fff1d6}
+.day .ev{font-size:9.5px;font-weight:800;color:#8a5a2e;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.day.hol .ev{color:#a03a22}
+.day.today .ev,.day.sel .ev{color:#ffe9c8}
+@media(max-width:640px){.day{aspect-ratio:1/1.06;padding:4px 5px}.day .dn{font-size:15px}.day .ev{display:none}.day .gd{font-size:9px;top:3px;left:4px}}
+.legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:17px;padding-top:15px;border-top:1px dashed var(--line);font-size:12px;color:#7c5b3c;font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.lg{width:13px;height:13px;border-radius:5px;display:inline-block}
+.lg.h{background:linear-gradient(165deg,#fff1ea,#ffcdbb);border:1px solid rgba(184,51,28,.4)}
+.lg.t{background:linear-gradient(165deg,#6b4527,#3d2718)}
+.lg.n{background:linear-gradient(165deg,#fffcf6,#f0e0c4);border:1px solid var(--line)}
+.side-stack{display:flex;flex-direction:column;gap:18px}
+.mini{padding:20px}
+.mini h3{font-size:15px;font-weight:900;margin-bottom:13px;display:flex;align-items:center;gap:8px;color:var(--coffee)}
+.today-card{text-align:center}
+.today-card .big{font-size:60px;font-weight:900;line-height:1;color:var(--mocha);letter-spacing:-3px}
+.today-card .wd{font-size:14px;font-weight:900;color:var(--caramel);margin-bottom:4px}
+.today-card .sub{font-size:12.5px;color:#8a6a48;margin-top:5px;font-weight:600}
+.evlist{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto}
+.evrow{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:13px;background:rgba(255,252,246,.94);
+  border:1px solid var(--line);cursor:pointer;transition:border-color .2s,background .2s;text-align:right}
+.evrow:hover{border-color:var(--latte);background:#fff}
+.evrow .ed{flex:none;width:40px;text-align:center;border-radius:10px;padding:5px 0;background:linear-gradient(180deg,#f6e7cd,#e6cda5);
+  font-weight:900;font-size:16px;color:var(--coffee);box-shadow:inset 0 -2px 0 rgba(107,69,39,.18)}
+.evrow.h .ed{background:linear-gradient(180deg,#ffdcd0,#f3b3a0);color:var(--red)}
+.evrow .et{font-size:12.5px;font-weight:800;color:#4a2f1d;line-height:1.5;flex:1}
+.evrow .et em{display:block;font-style:normal;font-size:10.5px;color:#a2875f;font-weight:700}
+.evrow .ec{font-size:11px;color:#8a6a48;font-weight:800;white-space:nowrap}
+
+/* ===== EVENTS ===== */
+.ev-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.chip{padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:800;color:#7c5b3c;
+  background:rgba(255,252,246,.9);border:1px solid var(--line);box-shadow:0 3px 0 rgba(205,168,120,.5);transition:background .2s,color .2s}
+.chip:hover{color:#4a2f1d}
+.chip.on{color:#ffe6bd;background:linear-gradient(180deg,#6b4527,#33200f);box-shadow:0 4px 0 #1d1108;border-color:transparent}
+.search{flex:1;min-width:200px;padding:11px 16px;border-radius:999px;background:#fffaf0;border:1px solid var(--line);
+  font-size:13.5px;font-weight:700;outline:none;box-shadow:inset 0 3px 6px rgba(107,69,39,.09)}
+.search:focus{border-color:var(--caramel)}
+.tl-list{display:flex;flex-direction:column;gap:11px}
+.tl-card{display:grid;grid-template-columns:100px minmax(0,1fr) 108px;gap:15px;align-items:center;padding:15px 17px;
+  border-radius:18px;background:linear-gradient(158deg,#fffcf6,#f6e8cf);border:1px solid var(--line);cursor:pointer;
+  box-shadow:0 4px 0 rgba(205,168,120,.5),0 12px 20px -14px rgba(38,23,14,.45);
+  transition:transform .18s ease,box-shadow .18s ease}
+.tl-card:hover{transform:translateY(-4px);box-shadow:0 8px 0 rgba(205,168,120,.45),0 22px 30px -16px rgba(38,23,14,.55)}
+.tl-card.h{background:linear-gradient(158deg,#fff2ec,#ffdcd0);border-color:rgba(184,51,28,.25)}
+.tl-date{text-align:center;padding:8px 4px;border-radius:13px;background:linear-gradient(180deg,#f6e7cd,#e2c79f);
+  box-shadow:inset 0 -2px 0 rgba(107,69,39,.18)}
+.tl-card.h .tl-date{background:linear-gradient(180deg,#ffdcd0,#f0ab95)}
+.tl-date b{display:block;font-size:24px;font-weight:900;color:var(--coffee);line-height:1.1}
+.tl-card.h .tl-date b{color:var(--red)}
+.tl-date small{display:block;font-size:11px;font-weight:800;color:#8a6a48}
+.tl-date em{font-style:normal;font-size:10px;color:#a2875f;font-weight:700}
+.tl-body h4{font-size:15px;font-weight:900;color:#3d2718;line-height:1.5;margin-bottom:5px}
+.tl-meta{display:flex;gap:7px;flex-wrap:wrap}
+.tl-meta span{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,252,246,.92);
+  border:1px solid var(--line);color:#7c5b3c}
+.tl-cd{text-align:center;padding:8px;border-radius:13px;background:rgba(107,69,39,.08);border:1px dashed rgba(107,69,39,.25)}
+.tl-cd b{display:block;font-size:21px;font-weight:900;color:var(--mocha);line-height:1.15}
+.tl-cd small{font-size:10px;color:#8a6a48;font-weight:800}
+.tl-cd.now{background:linear-gradient(160deg,#6b4527,#3d2718);border-style:solid;border-color:#26170e}
+.tl-cd.now b,.tl-cd.now small{color:#ffd79a}
+@media(max-width:700px){.tl-card{grid-template-columns:78px minmax(0,1fr)}.tl-cd{grid-column:1 / -1}}
+
+/* ===== CONVERTER ===== */
+.conv-quick{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.conv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:980px){.conv-grid{grid-template-columns:1fr}}
+.conv-card{padding:22px}
+.conv-card h3{font-size:15px;font-weight:900;margin-bottom:15px;display:flex;align-items:center;gap:9px}
+.pilltag{font-size:10.5px;font-weight:900;padding:3px 10px;border-radius:20px;background:var(--coffee);color:#ffd9a3;letter-spacing:.5px}
+.frow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.field label{display:block;font-size:11px;font-weight:800;color:#96754f;margin-bottom:5px}
+.field input,.field select{width:100%;padding:11px 8px;border-radius:13px;background:#fffaf0;border:1px solid var(--line);
+  font-size:16px;font-weight:900;text-align:center;box-shadow:inset 0 3px 6px rgba(107,69,39,.08);outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus{border-color:var(--caramel)}
+.out-box{margin-top:15px;padding:15px;border-radius:16px;background:linear-gradient(160deg,#4a2e1a,#26170e);color:#ffe0b0;
+  box-shadow:inset 0 1px 0 rgba(255,220,170,.18),0 12px 22px -14px rgba(38,23,14,.85)}
+.out-box .o1{font-size:16px;font-weight:900;letter-spacing:-.4px;line-height:1.6}
+.out-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.tag{font-size:11px;font-weight:800;padding:5px 11px;border-radius:20px;background:rgba(255,240,214,.9);
+  border:1px solid var(--line);color:#6b4527}
+.tag.r{background:#ffe4da;border-color:rgba(184,51,28,.32);color:var(--red)}
+.gcal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.gh{text-align:center;font-size:10.5px;font-weight:900;color:#a2875f;padding:4px 0}
+.gc{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;font-size:12px;font-weight:800;color:#5c3d24;
+  background:rgba(255,252,246,.94);border:1px solid rgba(107,69,39,.09);transition:background .18s;position:relative;cursor:pointer}
+.gc:hover{background:#fff}
+.gc.sun{color:var(--red);background:rgba(255,240,235,.95)}
+.gc.hit{background:linear-gradient(160deg,#e0a95e,#b8793a);color:#fff;box-shadow:0 3px 0 #8a5a2e}
+.gc.ev::after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--caramel)}
+.gc.hit.ev::after{background:#fff}
+
+/* ===== AGE ===== */
+.tabs{display:inline-flex;gap:6px;padding:6px;border-radius:18px;background:rgba(255,252,246,.9);border:1px solid var(--line);
+  box-shadow:inset 0 3px 8px rgba(107,69,39,.09);margin-bottom:22px;flex-wrap:wrap}
+.tab{padding:11px 22px;border-radius:13px;font-size:14px;font-weight:900;color:#8a6a48;transition:background .25s,color .25s}
+.tab.on{color:#ffe6bd;background:linear-gradient(180deg,#6b4527,#33200f);box-shadow:0 4px 0 #1d1108}
+.age-grid{display:grid;grid-template-columns:390px minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:1000px){.age-grid{grid-template-columns:1fr}}
+.form-card{padding:22px}
+.seg{display:flex;gap:5px;padding:5px;border-radius:14px;background:rgba(107,69,39,.09);margin-bottom:15px}
+.seg button{flex:1;padding:9px;border-radius:10px;font-size:12.5px;font-weight:900;color:#8a6a48;transition:background .2s,color .2s}
+.seg button.on{background:linear-gradient(180deg,#fff8ea,#ecd6b2);color:#3a2213;box-shadow:0 3px 0 #cda878}
+.grp{margin-bottom:14px}
+.grp>label{display:block;font-size:12.5px;font-weight:900;color:#6b4527;margin-bottom:7px}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:13px}
+.rc{padding:17px;border-radius:18px;background:linear-gradient(160deg,var(--paper),var(--cream));border:1px solid var(--line);
+  box-shadow:var(--sh1);transition:transform .22s ease,box-shadow .22s ease}
+.rc:hover{transform:translateY(-5px);box-shadow:var(--sh2)}
+.rc small{display:block;font-size:11px;font-weight:800;color:#a2875f;margin-bottom:6px}
+.rc b{display:block;font-size:25px;font-weight:900;color:var(--coffee);letter-spacing:-.8px;line-height:1.3}
+.rc b em{font-style:normal;font-size:12px;color:#8a6a48;font-weight:800}
+.rc.hero-card{grid-column:span 2;background:linear-gradient(150deg,#5c3a21,#26170e);border-color:#1b0f06}
+.rc.hero-card small{color:#c9a377}
+.big-age{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.big-age div{text-align:center}
+.big-age span{display:block;font-size:36px;font-weight:900;color:#ffd79a;line-height:1.15}
+.big-age i{font-style:normal;font-size:11px;color:#c9a377;font-weight:800}
+@media(max-width:560px){.rc.hero-card{grid-column:span 1}.big-age span{font-size:28px}}
+.bar{height:12px;border-radius:9px;background:rgba(107,69,39,.14);overflow:hidden;margin-bottom:9px}
+.bar i{display:block;height:100%;border-radius:9px;width:0;background:linear-gradient(90deg,var(--latte),var(--mocha))}
+.bar.anim i{transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar.live i{transition:none}
+.barlab{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#8a6a48;margin-bottom:5px}
+.summary{font-size:13px;line-height:2;color:#5c3d24;font-weight:700}
+.summary div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(107,69,39,.16);flex-wrap:wrap}
+.summary div:last-child{border:none}
+.summary span{color:#8a6a48}
+.note{font-size:11.5px;color:#a2875f;margin-top:13px;line-height:1.9}
+
+/* ===== YEAR ===== */
+.mrow2{display:grid;grid-template-columns:26px 1fr 56px;gap:10px;align-items:center;padding:8px 0;
+  border-bottom:1px dashed rgba(107,69,39,.15);font-size:13px;font-weight:800;color:var(--coffee)}
+.mrow2:last-child{border:none}
+.mrow2 em{font-style:normal;color:#8a6a48;font-size:11.5px}
+.mbar{grid-column:1 / -1;height:8px;border-radius:6px;background:rgba(107,69,39,.13);overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--latte),var(--mocha))}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:15px}
+.wallm{padding:14px;border-radius:16px;background:rgba(255,252,246,.94);border:1px solid var(--line);
+  box-shadow:var(--sh1);transition:transform .22s ease,box-shadow .22s ease}
+.wallm:hover{transform:translateY(-5px);box-shadow:var(--sh2)}
+.wallm h5{font-size:13.5px;font-weight:900;color:var(--coffee);margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:8px}
+.wallm h5 em{font-style:normal;font-size:10.5px;color:#a2875f;font-weight:800}
+.wgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.wgrid div{aspect-ratio:1;display:grid;place-items:center;font-size:11px;font-weight:800;border-radius:6px;color:#5c3d24;cursor:pointer;transition:background .15s}
+.wgrid div:hover{background:var(--sand)}
+.wgrid .wh{font-size:9px;color:#a2875f;cursor:default;background:none}
+.wgrid .wh:hover{background:none}
+.wgrid .hol{color:var(--red);background:rgba(255,228,218,.95)}
+.wgrid .cur{background:linear-gradient(160deg,#6b4527,#3d2718);color:#ffe0b0;box-shadow:0 0 0 2px rgba(169,113,63,.5)}
+
+/* ===== MODAL ===== */
+.backdrop{position:fixed;inset:0;z-index:80;background:rgba(24,14,7,.66);
+  opacity:0;pointer-events:none;transition:opacity .3s;display:grid;place-items:center;padding:18px}
+.backdrop.on{opacity:1;pointer-events:auto}
+.modal{width:min(980px,100%);max-height:90vh;overflow-y:auto;border-radius:26px;
+  background:linear-gradient(160deg,var(--paper),var(--vanilla));border:1px solid rgba(255,235,200,.5);
+  box-shadow:0 50px 90px -40px rgba(0,0,0,.8);transform:translateY(30px) scale(.96);opacity:0;
+  transition:transform .35s cubic-bezier(.2,.9,.25,1.05),opacity .3s}
+.backdrop.on .modal{transform:none;opacity:1}
+.mhead{padding:20px 22px;background:linear-gradient(150deg,#4a2e1a,#26170e);color:#ffe0b0;display:flex;
+  align-items:center;gap:14px;position:sticky;top:0;z-index:3;box-shadow:inset 0 1px 0 rgba(255,220,170,.2)}
+.mhead h3{font-size:20px;font-weight:900;letter-spacing:-.5px;line-height:1.45}
+.mhead p{font-size:12px;color:#c9a377;font-weight:600}
+.xbtn{margin-inline-start:auto;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:18px;
+  color:#ffe0b0;background:rgba(255,235,200,.12);border:1px solid rgba(255,220,170,.2);transition:background .25s;flex:none}
+.xbtn:hover{background:#b8331c}
+.mbody{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.mbody{grid-template-columns:1fr}}
+.mpanel{padding:17px;border-radius:18px;background:rgba(255,252,246,.9);border:1px solid var(--line);margin-bottom:16px}
+.mpanel:last-child{margin-bottom:0}
+.mpanel h4{font-size:13px;font-weight:900;color:#8a5a2e;margin-bottom:11px;display:flex;align-items:center;gap:8px}
+.mrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed rgba(107,69,39,.15);font-size:13px}
+.mrow:last-child{border:none}
+.mrow span{color:#8a6a48;font-weight:700}
+.mrow b{font-weight:900;color:var(--coffee)}
+.evtags{display:flex;flex-direction:column;gap:8px}
+.evtag{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh1)}
+.evtag.h{background:linear-gradient(160deg,#fff1ea,#ffdcd0);border-color:rgba(184,51,28,.28)}
+.evtag i{font-style:normal;font-size:20px;flex:none}
+.evtag b{font-size:13px;font-weight:900;color:#4a2f1d;display:block;line-height:1.5}
+.evtag.h b{color:var(--red)}
+.evtag small{display:block;font-size:10.5px;color:#a2875f;font-weight:800}
+.mfoot{padding:0 22px 22px;display:flex;gap:10px;flex-wrap:wrap}
+
+footer{position:relative;z-index:2;margin-top:34px;padding:42px 0 32px;border-top:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(38,23,14,0),rgba(38,23,14,.06))}
+.fgrid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:center}
+.fgrid p{font-size:12.5px;color:#8a6a48;max-width:58ch;line-height:2}
+.flist{text-align:left;font-size:12.5px;color:#8a6a48;line-height:2.1;font-weight:600}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+<div class="space"><div class="space-inner" id="spaceInner"></div></div>
+<div class="grain"></div>
+<div class="orb a"></div><div class="orb b"></div>
+
+<nav>
+  <div class="logo">
+    <span class="logo-cube"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span>نیما تقویم‌دان</span>
+  </div>
+  <div class="nlinks" id="navLinks">
+    <a href="#clock">ساعت</a>
+    <a href="#calc">ماشین حساب</a>
+    <a href="#calendar">تقویم</a>
+    <a href="#events">مناسبت‌ها</a>
+    <a href="#convert">تبدیل تاریخ</a>
+    <a href="#age">سن و سال</a>
+    <a href="#datemath">محاسبهٔ تاریخ</a>
+    <a href="#yearinfo">سال‌نما</a>
+  </div>
+  <div class="today-chip" id="navToday"><span>امروز</span><b>—</b></div>
+</nav>
+
+<main>
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">نیما تقویم‌دان · ابزار زمانی سه‌بعدی</div>
+      <h1>زمان را<br><span>لمس</span> کن.</h1>
+      <p class="lead">یک میز کار کامل و آفلاین: تقویم هجری شمسی با همهٔ مناسبت‌های ملی، مذهبی و جهانی، تبدیل سه‌گانهٔ تاریخ، محاسبهٔ سن و اختلاف سن، ماشین‌حساب تاریخ، ساعت و کرنومتر و ماشین حساب علمی. همه‌چیز در همان لحظهٔ اول باز می‌شود؛ بدون هیچ لودینگی.</p>
+      <div class="hero-cta">
+        <a class="btn3d dark" href="#calendar">🗓️ برو به تقویم</a>
+        <a class="btn3d" href="#age">⏳ محاسبهٔ سن</a>
+      </div>
+      <div class="stats" id="heroStats"></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="stage-ring r2"></div>
+      <div class="stage-ring r1"></div>
+      <div class="stage-cube" id="heroCube">
+        <div class="fc f1"><div><b id="fc1">—</b><small id="fc1s">روز</small></div></div>
+        <div class="fc f2"><div><b id="fc2">—</b><small id="fc2s">ماه</small></div></div>
+        <div class="fc f3"><div><b id="fc3">—</b><small id="fc3s">سال</small></div></div>
+        <div class="fc f4"><div><b id="fc4">—</b><small id="fc4s">ساعت</small></div></div>
+        <div class="fc f5"><div><b id="fc5">—</b><small id="fc5s">دقیقه</small></div></div>
+        <div class="fc f6"><div><b id="fc6">—</b><small id="fc6s">ثانیه</small></div></div>
+      </div>
+      <div class="chip3d" style="top:6%;right:4%">🗓️ تقویم شمسی</div>
+      <div class="chip3d" style="bottom:12%;left:2%">🌙 هجری قمری</div>
+      <div class="chip3d" style="top:44%;left:-2%">🌍 میلادی</div>
+      <div class="chip3d" style="bottom:4%;right:10%">⏳ سن و سال</div>
+    </div>
+  </div>
+</header>
+
+<section id="clock" class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-badge">⏰</div>
+    <div>
+      <div class="kicker">بخش ۱</div>
+      <h2>ساعت زنده، کرنومتر و تایمر</h2>
+      <p>ساعت آنالوگ سه‌بعدی، نمایش همزمان تاریخ در هر سه تقویم، کرنومتر با ثبت دور، تایمر شمارش معکوس با حلقهٔ پیشرفت، شمارش معکوس زنده تا نوروز و نوار پیشرفت روز و هفته و ماه و فصل و سال.</p>
+    </div>
+  </div>
+  <div class="clock-grid">
+    <div class="card3d clockwrap reveal">
+      <div class="clock3d"><div class="face">
+        <div class="hand h" id="handH"></div><div class="hand m" id="handM"></div>
+        <div class="hand s" id="handS"></div><div class="pin"></div>
+      </div></div>
+      <div>
+        <div class="digi">
+          <div class="dbox" id="clkH">--<small>HOUR</small></div><div class="dsep">:</div>
+          <div class="dbox" id="clkM">--<small>MIN</small></div><div class="dsep">:</div>
+          <div class="dbox" id="clkS">--<small>SEC</small></div>
+        </div>
+        <div class="dates3" style="margin-top:14px">
+          <div class="dline"><em>شمسی</em><span id="clkDateFa">—</span></div>
+          <div class="dline"><em>میلادی</em><span id="clkDateG" dir="ltr">—</span></div>
+          <div class="dline"><em>قمری</em><span id="clkDateH">—</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card3d tool reveal">
+      <h3>🌸 <span id="nzYear">نوروز</span> — شمارش معکوس</h3>
+      <div class="nzgrid">
+        <div class="nzcell"><b class="num" id="nzD">۰۰</b><small>روز</small></div>
+        <div class="nzcell"><b class="num" id="nzH">۰۰</b><small>ساعت</small></div>
+        <div class="nzcell"><b class="num" id="nzM">۰۰</b><small>دقیقه</small></div>
+        <div class="nzcell"><b class="num" id="nzS">۰۰</b><small>ثانیه</small></div>
+      </div>
+      <p class="note">این شمارنده هر ثانیه به‌روز می‌شود و دقیقاً بر پایهٔ ساعت دستگاه شما کار می‌کند.</p>
+    </div>
+  </div>
+  <div class="tools3">
+    <div class="card3d tool reveal">
+      <h3>⏱️ کرنومتر</h3>
+      <div class="bigtime num" id="swTime">۰۰:۰۰:۰۰.۰۰</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn3d sm dark" id="swStart" type="button">▶ شروع</button>
+        <button class="btn3d sm" id="swLap" type="button">🚩 ثبت دور</button>
+        <button class="btn3d sm" id="swReset" type="button">↺ صفر</button>
+      </div>
+      <div class="laps" id="swLaps"></div>
+    </div>
+    <div class="card3d tool reveal">
+      <h3>⏳ تایمر شمارش معکوس</h3>
+      <div class="tmbox" id="tmBox">
+        <svg viewBox="0 0 120 120"><circle class="tbg" cx="60" cy="60" r="52"></circle><circle class="tfg" id="tmRing" cx="60" cy="60" r="52"></circle></svg>
+        <div class="tmtime num" id="tmTime">۰۰:۰۰</div>
+      </div>
+      <div class="frow" style="margin-bottom:10px">
+        <div class="field"><label>ساعت</label><input type="number" id="tmH" min="0" max="99" value="0"></div>
+        <div class="field"><label>دقیقه</label><input type="number" id="tmM" min="0" max="59" value="5"></div>
+        <div class="field"><label>ثانیه</label><input type="number" id="tmS" min="0" max="59" value="0"></div>
+      </div>
+      <div class="presets">
+        <button class="pill-btn" id="tm5" type="button">۵ دقیقه</button>
+        <button class="pill-btn" id="tm10" type="button">۱۰ دقیقه</button>
+        <button class="pill-btn" id="tm25" type="button">۲۵ دقیقه</button>
+        <button class="pill-btn" id="tm45" type="button">۴۵ دقیقه</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn3d sm dark" id="tmStart" type="button">▶ شروع</button>
+        <button class="btn3d sm" id="tmReset" type="button">↺ بازنشانی</button>
+      </div>
+    </div>
+    <div class="card3d tool reveal">
+      <h3>📍 موقعیت زمانی امروز</h3>
+      <div id="todayProgress"></div>
+      <p class="note">درصد سپری‌شده از روز، هفته، ماه، فصل و سال — به‌صورت زنده و بدون پرش.</p>
+    </div>
+  </div>
+</section>
+
+<section id="calc" class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-badge">🧮</div>
+    <div>
+      <div class="kicker">بخش ۲</div>
+      <h2>ماشین حساب سه‌بعدی</h2>
+      <p>کلیدهای فیزیکی‌نما با عمق واقعی، حالت علمی کامل (مثلثاتی، لگاریتم، فاکتوریل، ریشه)، تاریخچهٔ محاسبات و پشتیبانی کامل از کیبورد. اعداد فارسی یا انگلیسی، به دلخواه شما.</p>
+    </div>
+  </div>
+  <div class="calc-grid">
+    <div class="card3d calc-body reveal" data-tilt>
+      <div class="calc-shell">
+        <div class="calc-top">
+          <div class="dotrow"><i></i><i></i><i></i></div>
+          <div id="calcMode">حالت استاندارد · درجه DEG</div>
+        </div>
+        <div class="screen">
+          <div class="expr num" id="expr"> </div>
+          <div class="result num" id="res">۰</div>
+        </div>
+        <div class="keys sci" id="sciKeys" style="display:none"></div>
+        <div class="keys" id="mainKeys"></div>
+        <div class="calc-tools">
+          <button class="tgl" id="tglSci" type="button">∑ حالت علمی</button>
+          <button class="tgl on" id="tglFa" type="button">۱۲۳ اعداد فارسی</button>
+          <button class="tgl" id="tglDeg" type="button">∠ DEG / RAD</button>
+        </div>
+      </div>
+    </div>
+    <div class="card3d hist reveal">
+      <h3>📜 تاریخچهٔ محاسبات</h3>
+      <div class="hist-list" id="histList"></div>
+      <div style="margin-top:13px"><button class="btn3d sm" id="clearHist" type="button" style="width:100%">🗑 پاک کردن تاریخچه</button></div>
+      <div class="note">💡 با کیبورد هم کار می‌کند: اعداد، <b dir="ltr">+ - * / ^ % ( )</b>، <b>Enter</b> برای مساوی، <b>Backspace</b> برای پاک کردن و <b>Esc</b> برای شروع دوباره.</div>
+    </div>
+  </div>
+</section>
+
+<section id="calendar" class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-badge">🗓️</div>
+    <div>
+      <div class="kicker">بخش ۳</div>
+      <h2>تقویم هجری شمسی</h2>
+      <p>تعطیلات رسمی و جمعه‌ها به رنگ قرمز، مناسبت‌های ملی و مذهبی و جهانی روی هر روز، گشت‌وگذار آزاد در ماه‌ها و سال‌های آینده، و با کلیک روی هر روز: مشخصات کامل به همراه تقویم همان ماه میلادی.</p>
+    </div>
+  </div>
+  <div class="cal-layout">
+    <div class="card3d cal-main reveal">
+      <div class="cal-head">
+        <div class="cal-title">
+          <b id="calMonthName">—</b>
+          <span id="calGregRange">—</span>
+        </div>
+        <select class="sel" id="calMonth"></select>
+        <select class="sel" id="calYear"></select>
+        <div class="nav-btns">
+          <button class="rnd" id="prevY" type="button" title="سال قبل">«</button>
+          <button class="rnd" id="prevM" type="button" title="ماه قبل">→</button>
+          <button class="rnd wide" id="todayBtn" type="button">امروز</button>
+          <button class="rnd" id="nextM" type="button" title="ماه بعد">←</button>
+          <button class="rnd" id="nextY" type="button" title="سال بعد">»</button>
+        </div>
+      </div>
+      <div class="wkrow" id="wkHead"></div>
+      <div class="days" id="daysGrid"></div>
+      <div class="legend">
+        <span><i class="lg h"></i> تعطیل رسمی / مناسبت</span>
+        <span><i class="lg t"></i> امروز</span>
+        <span><i class="lg n"></i> روز عادی</span>
+        <span>عدد گوشهٔ بالا = روز میلادی</span>
+      </div>
+    </div>
+    <div class="side-stack">
+      <div class="card3d mini today-card reveal">
+        <h3 style="justify-content:center">⚡ امروز</h3>
+        <div class="wd" id="tWeek">—</div>
+        <div class="big num" id="tDay">—</div>
+        <div class="sub" id="tFull">—</div>
+        <div class="out-tags" style="justify-content:center" id="tEvents"></div>
+        <div style="margin-top:15px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn3d sm" id="openTodayDetail" type="button">🔍 جزئیات امروز</button>
+          <button class="btn3d sm" id="copyToday" type="button">📋 کپی تاریخ</button>
+        </div>
+      </div>
+      <div class="card3d mini reveal">
+        <h3>🔭 رویدادهای پیش رو</h3>
+        <div class="evlist" id="upcoming"></div>
+      </div>
+      <div class="card3d mini reveal">
+        <h3>📌 مناسبت‌های این ماه</h3>
+        <div class="evlist" id="monthEvents"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="events" class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-badge">🎊</div>
+    <div>
+      <div class="kicker">بخش ۴</div>
+      <h2>روزهای آینده و همهٔ مناسبت‌ها</h2>
+      <p>فهرست کامل رویدادهای پیش رو با شمارش معکوس روزانه. روز مادر، روز پدر، روز پسر، روز دختر، عیدها، شب‌های قدر، روزهای ملی و جهانی. با فیلتر و جست‌وجو هر مناسبتی را پیدا کنید و روی هر کارت کلیک کنید تا جزئیات کامل باز شود.</p>
+    </div>
+  </div>
+  <div class="card3d reveal" style="padding:22px">
+    <div class="ev-toolbar">
+      <div id="evChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      <input class="search" id="evSearch" type="text" placeholder="🔎 جست‌وجوی مناسبت… مثلاً «پسر»، «مادر»، «نوروز»، «قربان»">
+      <button class="btn3d sm" id="evMore" type="button">نمایش بیشتر ↓</button>
+    </div>
+    <div class="tl-list" id="eventsTimeline"></div>
+  </div>
+</section>
+
+<section id="convert" class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-badge">🔄</div>
+    <div>
+      <div class="kicker">بخش ۵</div>
+      <h2>تبدیل تاریخ سه‌گانه</h2>
+      <p>هر سه تقویم به هم وصل‌اند؛ هر کدام را عوض کنید بقیه فوراً به‌روز می‌شوند. به‌همراه تقویم کوچک ماه میلادی، روز هفته، فصل، برج فلکی، شمارهٔ روز سال و همهٔ مناسبت‌ها.</p>
+    </div>
+  </div>
+  <div class="conv-quick reveal">
+    <button class="btn3d sm" id="convToday" type="button">📍 امروز</button>
+    <button class="btn3d sm" id="convNowruz" type="button">🌸 نوروز بعدی</button>
+    <button class="btn3d sm" id="convYalda" type="button">🍉 شب یلدا</button>
+    <button class="btn3d sm" id="convXmas" type="button">🎄 کریسمس</button>
+  </div>
+  <div class="conv-grid">
+    <div class="card3d conv-card reveal">
+      <h3><span class="pilltag">شمسی</span> هجری شمسی</h3>
+      <div class="frow">
+        <div class="field"><label>روز</label><input type="number" id="jD" min="1" max="31" value="1"></div>
+        <div class="field"><label>ماه</label><select id="jM"></select></div>
+        <div class="field"><label>سال</label><input type="number" id="jY" min="1200" max="1600" value="1405"></div>
+      </div>
+      <div class="out-box"><div class="o1 num" id="outJ">—</div></div>
+      <div class="out-tags" id="convTags"></div>
+    </div>
+    <div class="card3d conv-card reveal">
+      <h3><span class="pilltag">میلادی</span> گرگوری</h3>
+      <div class="frow">
+        <div class="field"><label>روز</label><input type="number" id="gD" min="1" max="31" value="1"></div>
+        <div class="field"><label>ماه</label><select id="gM"></select></div>
+        <div class="field"><label>سال</label><input type="number" id="gY" min="1800" max="2200" value="2026"></div>
+      </div>
+      <div class="out-box"><div class="o1 num" id="outG">—</div></div>
+      <div style="margin-top:15px">
+        <h4 style="font-size:12.5px;font-weight:900;color:#8a5a2e;margin-bottom:10px" id="convMiniTitle">🌍 ماه میلادی</h4>
+        <div class="gcal" id="convMini"></div>
+      </div>
+    </div>
+    <div class="card3d conv-card reveal">
+      <h3><span class="pilltag">قمری</span> هجری قمری</h3>
+      <div class="frow">
+        <div class="field"><label>روز</label><input type="number" id="hD" min="1" max="30" value="1"></div>
+        <div class="field"><label>ماه</label><select id="hM"></select></div>
+        <div class="field"><label>سال</label><input type="number" id="hY" min="1300" max="1500" value="1448"></div>
+      </div>
+      <div class="out-box"><div class="o1 num" id="outH">—</div></div>
+      <div class="note">⚠️ تقویم قمری بر پایهٔ محاسبات نجومی است و ممکن است یک روز با رؤیت هلال ماه اختلاف داشته باشد.</div>
+    </div>
+  </div>
+</section>
+
+<section id="age" class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-badge">⏳</div>
+    <div>
+      <div class="kicker">بخش ۶</div>
+      <h2>محاسبهٔ سن و اختلاف سن</h2>
+      <p>تاریخ تولد را با تقویم شمسی یا میلادی وارد کنید. سن دقیق به سال و ماه و روز، مجموع روزها و ساعت‌ها و ضربان قلب، روز هفتهٔ تولد، برج فلکی، حیوان سال چینی، شمارش معکوس تولد بعدی و اختلاف سن دو نفر.</p>
+    </div>
+  </div>
+  <div class="tabs reveal">
+    <button class="tab on" data-tab="one" type="button">👤 محاسبهٔ سن</button>
+    <button class="tab" data-tab="two" type="button">👥 اختلاف سن دو نفر</button>
+  </div>
+
+  <div class="age-grid" id="paneOne">
+    <div class="card3d form-card reveal">
+      <div class="seg" id="calSeg1">
+        <button class="on" data-cal="j" type="button">🇮🇷 شمسی</button>
+        <button data-cal="g" type="button">🌍 میلادی</button>
+      </div>
+      <div class="grp">
+        <label>🎂 تاریخ تولد</label>
+        <div class="frow">
+          <div class="field"><label>روز</label><input type="number" id="b1D" min="1" max="31" value="12"></div>
+          <div class="field"><label>ماه</label><select id="b1M"></select></div>
+          <div class="field"><label>سال</label><input type="number" id="b1Y" min="1200" max="2100" value="1375"></div>
+        </div>
+      </div>
+      <div class="grp">
+        <label>📅 سن تا چه تاریخی؟</label>
+        <div class="frow">
+          <div class="field"><label>روز</label><input type="number" id="r1D" min="1" max="31"></div>
+          <div class="field"><label>ماه</label><select id="r1M"></select></div>
+          <div class="field"><label>سال</label><input type="number" id="r1Y" min="1200" max="2100"></div>
+        </div>
+      </div>
+      <div class="seg" id="refSeg1">
+        <button class="on" data-ref="today" type="button">امروز</button>
+        <button data-ref="custom" type="button">تاریخ دلخواه</button>
+      </div>
+      <button class="btn3d dark" id="calcAge1" type="button" style="width:100%">محاسبه کن ⚡</button>
+      <div class="note">💡 تاریخ تولد با همان تقویمی خوانده می‌شود که انتخاب کرده‌اید؛ معادل آن در تقویم‌های دیگر هم در نتایج نمایش داده می‌شود.</div>
+    </div>
+    <div class="card3d reveal" style="padding:22px">
+      <h3 style="font-size:15.5px;font-weight:900;margin-bottom:15px">📊 نتیجهٔ محاسبهٔ سن</h3>
+      <div class="res-grid" id="ageOut"></div>
+    </div>
+  </div>
+
+  <div class="age-grid" id="paneTwo" style="display:none">
+    <div class="card3d form-card reveal">
+      <div class="seg" id="calSeg2">
+        <button class="on" data-cal="j" type="button">🇮🇷 شمسی</button>
+        <button data-cal="g" type="button">🌍 میلادی</button>
+      </div>
+      <div class="grp"><label>👤 تولد نفر اول</label>
+        <div class="frow">
+          <div class="field"><label>روز</label><input type="number" id="b2D" min="1" max="31" value="12"></div>
+          <div class="field"><label>ماه</label><select id="b2M"></select></div>
+          <div class="field"><label>سال</label><input type="number" id="b2Y" min="1200" max="2100" value="1375"></div>
+        </div>
+      </div>
+      <div class="grp"><label>👥 تولد نفر دوم</label>
+        <div class="frow">
+          <div class="field"><label>روز</label><input type="number" id="b3D" min="1" max="31" value="5"></div>
+          <div class="field"><label>ماه</label><select id="b3M"></select></div>
+          <div class="field"><label>سال</label><input type="number" id="b3Y" min="1200" max="2100" value="1380"></div>
+        </div>
+      </div>
+      <button class="btn3d dark" id="calcDiff" type="button" style="width:100%">مقایسه کن ⚡</button>
+      <div class="note">💡 با تغییر تقویم، تاریخ‌های واردشده به‌صورت خودکار به تقویم جدید تبدیل می‌شوند.</div>
+    </div>
+    <div class="card3d reveal" style="padding:22px">
+      <h3 style="font-size:15.5px;font-weight:900;margin-bottom:15px">⚖️ نتیجهٔ مقایسه</h3>
+      <div class="res-grid" id="diffOut"></div>
+    </div>
+  </div>
+</section>
+
+<section id="datemath" class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-badge">➕</div>
+    <div>
+      <div class="kicker">بخش ۷</div>
+      <h2>ماشین‌حساب تاریخ</h2>
+      <p>به یک تاریخ، روز / هفته / ماه / سال اضافه یا از آن کم کنید و نتیجه را در هر سه تقویم ببینید. در پایین هم اختلاف دقیق دو تاریخ دلخواه به‌همراه روزهای کاری، آخر هفته و تعداد تعطیلات محاسبه می‌شود.</p>
+    </div>
+  </div>
+  <div class="age-grid">
+    <div class="card3d form-card reveal">
+      <div class="seg" id="dmCalSeg">
+        <button class="on" data-cal="j" type="button">🇮🇷 شمسی</button>
+        <button data-cal="g" type="button">🌍 میلادی</button>
+      </div>
+      <div class="grp"><label>📌 تاریخ مبدأ</label>
+        <div class="frow">
+          <div class="field"><label>روز</label><input type="number" id="dmD" min="1" max="31" value="3"></div>
+          <div class="field"><label>ماه</label><select id="dmM"></select></div>
+          <div class="field"><label>سال</label><input type="number" id="dmY" min="1200" max="2100" value="1405"></div>
+        </div>
+      </div>
+      <div class="grp"><label>⚙️ عملیات</label>
+        <div class="frow">
+          <div class="field"><label>اضافه / کم</label>
+            <select id="dmOp"><option value="add">➕ اضافه</option><option value="sub">➖ کم</option></select>
+          </div>
+          <div class="field"><label>مقدار</label><input type="number" id="dmN" min="0" max="99999" value="30"></div>
+          <div class="field"><label>واحد</label>
+            <select id="dmUnit">
+              <option value="day">روز</option><option value="week">هفته</option>
+              <option value="month">ماه</option><option value="year">سال</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <button class="btn3d dark" id="dmCalcBtn" type="button" style="width:100%">محاسبه ⚡</button>
+      <div style="height:22px"></div>
+      <div class="seg" id="dmCalSeg2">
+        <button class="on" data-cal="j" type="button">🇮🇷 شمسی</button>
+        <button data-cal="g" type="button">🌍 میلادی</button>
+      </div>
+      <div class="grp"><label>🔗 تاریخ دوم (برای اختلاف)</label>
+        <div class="frow">
+          <div class="field"><label>روز</label><input type="number" id="dm2D" min="1" max="31" value="3"></div>
+          <div class="field"><label>ماه</label><select id="dm2M"></select></div>
+          <div class="field"><label>سال</label><input type="number" id="dm2Y" min="1200" max="2100" value="1405"></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="card3d reveal" style="padding:22px">
+        <h3 style="font-size:15.5px;font-weight:900;margin-bottom:15px">🧮 نتیجهٔ جمع و تفریق تاریخ</h3>
+        <div class="res-grid" id="dmOut"></div>
+      </div>
+      <div class="card3d reveal" style="padding:22px">
+        <h3 style="font-size:15.5px;font-weight:900;margin-bottom:15px">📏 اختلاف تاریخ مبدأ و تاریخ دوم</h3>
+        <div class="res-grid" id="dmOut2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="yearinfo" class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-badge">📚</div>
+    <div>
+      <div class="kicker">بخش ۸</div>
+      <h2>سال‌نما و دانستنی‌های سال</h2>
+      <p>یک سال کامل شمسی را ببینید: کبیسه بودن، تعداد روزها، تاریخ دقیق نوروز، حیوان سال چینی، تعداد مناسبت‌ها و تعطیلات، طول هر ماه و دیوار کامل دوازده ماه با روزهای تعطیل قرمز. روی هر روز کلیک کنید.</p>
+    </div>
+  </div>
+  <div class="card3d reveal" style="padding:20px;margin-bottom:20px">
+    <div class="cal-head" style="margin-bottom:0">
+      <div class="cal-title"><b id="yiTitle">سال شمسی</b><span id="yiSub">—</span></div>
+      <select class="sel" id="yiYear"></select>
+      <div class="nav-btns">
+        <button class="rnd" id="yiPrev" type="button">→</button>
+        <button class="rnd" id="yiNext" type="button">←</button>
+      </div>
+    </div>
+  </div>
+  <div class="age-grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="card3d reveal" style="padding:22px">
+        <h3 style="font-size:15.5px;font-weight:900;margin-bottom:15px">🔎 اطلاعات سال</h3>
+        <div class="res-grid" id="yiOut"></div>
+      </div>
+      <div class="card3d reveal" style="padding:22px">
+        <h3 style="font-size:15.5px;font-weight:900;margin-bottom:15px">📐 طول ماه‌ها</h3>
+        <div id="yiMonths"></div>
+      </div>
+    </div>
+    <div class="card3d reveal" style="padding:22px">
+      <h3 style="font-size:15.5px;font-weight:900;margin-bottom:15px">🧱 دیوار کامل سال <span style="font-size:11px;color:#a2875f;font-weight:700">(روی نام هر ماه کلیک کنید)</span></h3>
+      <div class="wall" id="yiWall"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <div class="logo" style="color:var(--coffee);margin-bottom:10px">
+        <span class="logo-cube"><i></i><i></i><i></i><i></i><i></i><i></i></span><span>نیما تقویم‌دان</span>
+      </div>
+      <p>همهٔ محاسبات به‌صورت محلی و در همان لحظه در مرورگر شما انجام می‌شود؛ هیچ سروری در کار نیست و هیچ فایل اضافی بارگیری نمی‌شود. تاریخ‌های قمری محاسباتی هستند و ممکن است یک روز با رؤیت هلال ماه اختلاف داشته باشند.</p>
+    </div>
+    <div class="flist">
+      <div>⏰ ساعت، کرنومتر و تایمر</div>
+      <div>🧮 ماشین حساب علمی سه‌بعدی</div>
+      <div>🗓️ تقویم شمسی با همهٔ مناسبت‌ها</div>
+      <div>🎊 تایم‌لاین رویدادهای آینده</div>
+      <div>🔄 تبدیل تاریخ سه‌گانه</div>
+      <div>⏳ سن و اختلاف سن</div>
+      <div>➕ ماشین‌حساب تاریخ</div>
+      <div>📚 سال‌نمای کامل</div>
+    </div>
+  </div>
+</footer>
+
+<div class="backdrop" id="backdrop">
+  <div class="modal" id="modal">
+    <div class="mhead">
+      <div>
+        <h3 id="mTitle">—</h3>
+        <p id="mSub">—</p>
+      </div>
+      <button class="xbtn" id="closeModal" type="button">✕</button>
+    </div>
+    <div class="mbody">
+      <div>
+        <div class="mpanel">
+          <h4>🎊 مناسبت‌های این روز</h4>
+          <div class="evtags" id="mEvents"></div>
+        </div>
+        <div class="mpanel">
+          <h4>🔎 مشخصات کامل روز</h4>
+          <div id="mFacts"></div>
+        </div>
+      </div>
+      <div>
+        <div class="mpanel">
+          <h4 id="gMonthTitle">🌍 ماه میلادی</h4>
+          <div class="gcal" id="gCalHead"></div>
+          <div style="height:7px"></div>
+          <div class="gcal" id="gCalGrid"></div>
+        </div>
+        <div class="mpanel">
+          <h4>⏱️ فاصله‌ها و آمار</h4>
+          <div id="mDist"></div>
+        </div>
+      </div>
+    </div>
+    <div class="mfoot">
+      <button class="btn3d sm" id="mSetBirth" type="button">🎂 استفاده به‌عنوان تاریخ تولد</button>
+      <button class="btn3d sm" id="mPrev" type="button">→ روز قبل</button>
+      <button class="btn3d sm" id="mNext" type="button">روز بعد ←</button>
+      <button class="btn3d sm dark" id="mClose2" type="button">بستن</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= 1. UTILS ================= */
+function dv(a,b){var q=a/b;return q>=0?Math.floor(q):-Math.floor(-q);}
+function md(a,b){return a-dv(a,b)*b;}
+function $(id){return document.getElementById(id);}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined&&x!==null)e.textContent=x;return e;}
+var FA=['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+function fa(s){return String(s).replace(/[0-9]/g,function(d){return FA[+d];});}
+function faN(n){n=Math.round(n);var s=String(Math.abs(n));var g=s.replace(/\B(?=(\d{3})+(?!\d))/g,'٬');return fa(n<0?'-'+g:g);}
+function pad(n){return n<10?'0'+n:''+n;}
+
+/* ================= 2. DATE CORE ================= */
+var BREAKS=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+var MS_DAY=86400000, J1970=2440588;
+function jalCal(jy){
+  var gy=jy+621,leapJ=-14,jp=BREAKS[0],jm=0,jump=0,leap,n,i;
+  if(jy<BREAKS[0]||jy>=BREAKS[BREAKS.length-1]) throw new Error('range');
+  for(i=1;i<BREAKS.length;i++){
+    jm=BREAKS[i];jump=jm-jp;
+    if(jy<jm) break;
+    leapJ=leapJ+dv(jump,33)*8+dv(md(jump,33),4);
+    jp=jm;
+  }
+  n=jy-jp;
+  leapJ=leapJ+dv(n,33)*8+dv(md(n,33)+3,4);
+  if(md(jump,33)===4&&jump-n===4) leapJ+=1;
+  var leapG=dv(gy,4)-dv((dv(gy,100)+1)*3,4)-150;
+  var march=20+leapJ-leapG;
+  if(jump-n<6) n=n-jump+dv(jump+4,33)*33;
+  leap=md(md(n+1,33)-1,4);
+  if(leap===-1) leap=4;
+  return {leap:leap,gy:gy,march:march};
+}
+function g2d(gy,gm,gd){return Math.round(Date.UTC(gy,gm-1,gd,0,0,0)/MS_DAY)+J1970;}
+function d2g(jdn){var t=new Date((jdn-J1970)*MS_DAY);return [t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()];}
+function j2d(jy,jm,jd){var r=jalCal(jy);return g2d(r.gy,3,r.march)+(jm-1)*31-dv(jm,7)*(jm-7)+jd-1;}
+function d2j(jdn){
+  var gy=d2g(jdn)[0],jy=gy-621,r=jalCal(jy);
+  var jdn1f=g2d(gy,3,r.march),k=jdn-jdn1f,jm,jd;
+  if(k>=0){ if(k<=185){jm=1+dv(k,31);jd=md(k,31)+1;return [jy,jm,jd];} k-=186; }
+  else { jy-=1;k+=179; if(r.leap===1) k+=1; }
+  jm=7+dv(k,30); jd=md(k,30)+1;
+  return [jy,jm,jd];
+}
+function isLeapJ(jy){try{return jalCal(jy).leap===0;}catch(e){return false;}}
+function jLen(jy,jm){if(jm<=6)return 31;if(jm<=11)return 30;return isLeapJ(jy)?30:29;}
+function isLeapG(gy){return (gy%4===0&&gy%100!==0)||gy%400===0;}
+function gLen(gy,gm){return [31,isLeapG(gy)?29:28,31,30,31,30,31,31,30,31,30,31][gm-1];}
+function isLeapH(hy){return md(11*hy+14,30)<11;}
+function hLen(hy,hm){if(hm%2===1&&hm<12)return 30;if(hm===12)return isLeapH(hy)?30:29;return 29;}
+function isl2jd(y,m,d){return d+Math.ceil(29.5*(m-1))+(y-1)*354+dv(3+11*y,30)+1948439;}
+function jd2isl(jdn){
+  var l=jdn-1948440+10632,n=dv(l-1,10631);
+  l=l-10631*n+354;
+  var j=dv(10985-l,5316)*dv(50*l,17719)+dv(l,5670)*dv(43*l,15238);
+  l=l-dv(30-j,15)*dv(17719*j,50)-dv(j,16)*dv(15238*j,43)+29;
+  var m=dv(24*l,709),d=l-dv(709*m,24);
+  return [30*n+j-30,m,d];
+}
+function wd(jdn){return md(jdn+1,7);}
+function wdFa(jdn){return md(wd(jdn)+1,7);}
+
+/* ================= 3. NAMES + EVENTS ================= */
+var JM=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+var GM=['ژانویه','فوریه','مارس','آوریل','مه','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'];
+var GM_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var HM=['محرم','صفر','ربیع‌الاول','ربیع‌الثانی','جمادی‌الاول','جمادی‌الثانی','رجب','شعبان','رمضان','شوال','ذی‌القعده','ذی‌الحجه'];
+var WK=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+var WKS=['ش','ی','د','س','چ','پ','ج'];
+var SEASON=['بهار','بهار','بهار','تابستان','تابستان','تابستان','پاییز','پاییز','پاییز','زمستان','زمستان','زمستان'];
+var ZOD=['حمل','ثور','جوزا','سرطان','اسد','سنبله','میزان','عقرب','قوس','جدی','دلو','حوت'];
+var ANIM=['مار','اسب','بز','میمون','خروس','سگ','خوک','موش','گاو','ببر','خرگوش','اژدها'];
+
+var JE={
+ '1-1':[['عید نوروز',1,'🌸','ملی'],['آغاز سال نو خورشیدی',0,'🎉','ملی']],
+ '1-2':[['عید نوروز',1,'🌸','ملی']],
+ '1-3':[['عید نوروز',1,'🌸','ملی']],
+ '1-4':[['عید نوروز',1,'🌸','ملی']],
+ '1-12':[['روز جمهوری اسلامی ایران',1,'🇮🇷','ملی']],
+ '1-13':[['روز طبیعت (سیزده‌بدر)',1,'🌿','ملی']],
+ '1-29':[['روز ارتش جمهوری اسلامی ایران',0,'🎖️','ملی']],
+ '2-1':[['روز بزرگداشت سعدی شیرازی',0,'📖','فرهنگی']],
+ '2-2':[['روز زمین پاک',0,'🌱','ملی']],
+ '2-10':[['روز ملی خلیج فارس',0,'🌊','ملی']],
+ '2-25':[['روز بزرگداشت فردوسی توسی',0,'🦁','فرهنگی']],
+ '3-14':[['رحلت امام خمینی (ره)',1,'🕌','ملی']],
+ '3-15':[['قیام ۱۵ خرداد',1,'✊','ملی']],
+ '3-27':[['روز جهانی بیابان‌زدایی',0,'🏜️','جهانی']],
+ '4-1':[['روز اصناف',0,'🏪','ملی']],
+ '4-13':[['جشن تیرگان',0,'💧','فرهنگی']],
+ '4-14':[['روز قلم',0,'✒️','فرهنگی']],
+ '4-25':[['روز بهزیستی و تامین اجتماعی',0,'🤝','ملی']],
+ '5-14':[['روز مشروطه',0,'📜','ملی']],
+ '5-17':[['روز خبرنگار',0,'🎙️','ملی']],
+ '6-1':[['روز پزشک · بزرگداشت ابوعلی سینا',0,'⚕️','ملی']],
+ '6-5':[['روز داروساز · بزرگداشت زکریای رازی',0,'⚗️','ملی']],
+ '6-8':[['روز مبارزه با تروریسم',0,'🕊️','ملی']],
+ '6-11':[['روز صنعت و معدن',0,'🏭','ملی']],
+ '6-13':[['روز بزرگداشت ابوریحان بیرونی',0,'🔭','فرهنگی']],
+ '6-21':[['روز ملی سینما',0,'🎬','فرهنگی']],
+ '6-27':[['روز شعر و ادب فارسی · شهریار',0,'🪶','فرهنگی']],
+ '6-31':[['آغاز هفتهٔ دفاع مقدس',0,'🎗️','ملی']],
+ '7-7':[['روز آتش‌نشانی و ایمنی',0,'🚒','ملی']],
+ '7-8':[['روز بزرگداشت مولانا',0,'🌀','فرهنگی']],
+ '7-13':[['روز تربیت بدنی و ورزش',0,'🏃','ملی']],
+ '7-14':[['روز دامپزشکی',0,'🐾','ملی']],
+ '7-16':[['روز جهانی کودک',0,'🧒','جهانی']],
+ '7-20':[['روز بزرگداشت حافظ',0,'📚','فرهنگی']],
+ '7-24':[['روز جهانی نابینایان',0,'🦯','جهانی']],
+ '8-13':[['روز دانش‌آموز و روز ملی مبارزه با استکبار',0,'🎒','ملی']],
+ '8-24':[['روز کتاب و کتابخوانی',0,'📕','فرهنگی']],
+ '9-5':[['روز بسیج مستضعفان',0,'🌾','ملی']],
+ '9-7':[['روز نیروی دریایی',0,'⚓','ملی']],
+ '9-9':[['روز جهانی مبارزه با فساد',0,'⚖️','جهانی']],
+ '9-16':[['روز دانشجو',0,'🎓','ملی']],
+ '9-25':[['روز پژوهش و فناوری',0,'🔬','ملی']],
+ '9-26':[['روز حمل و نقل',0,'🚚','ملی']],
+ '9-30':[['شب یلدا',0,'🍉','فرهنگی']],
+ '10-5':[['روز ایمنی در برابر زلزله',0,'🏚️','ملی']],
+ '11-12':[['آغاز دههٔ فجر · بازگشت امام خمینی',0,'🛬','ملی']],
+ '11-19':[['روز نیروی هوایی',0,'✈️','ملی']],
+ '11-22':[['سالروز پیروزی انقلاب اسلامی',1,'🇮🇷','ملی']],
+ '12-5':[['روز مهندس · بزرگداشت خواجه نصیرالدین طوسی',0,'📐','ملی']],
+ '12-14':[['روز احسان و نیکوکاری',0,'🤝','ملی']],
+ '12-15':[['روز درختکاری',0,'🌳','ملی']],
+ '12-20':[['روز ملی شدن صنعت نفت',0,'🛢️','ملی']],
+ '12-22':[['روز بزرگداشت شهدا',0,'🕯️','ملی']],
+ '12-25':[['روز بزرگداشت پروین اعتصامی',0,'🪶','فرهنگی']]
+};
+var LE={
+ '1-1':[['آغاز سال نو هجری قمری',0,'🌙','مذهبی']],
+ '1-9':[['تاسوعای حسینی',1,'🖤','مذهبی']],
+ '1-10':[['عاشورای حسینی',1,'🖤','مذهبی']],
+ '1-11':[['روز تجلیل از اسرا و مفقودان',0,'🕊️','مذهبی']],
+ '2-20':[['اربعین حسینی',1,'🚶','مذهبی']],
+ '2-28':[['رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)',1,'🕌','مذهبی']],
+ '2-30':[['شهادت امام رضا (ع)',1,'🕌','مذهبی']],
+ '3-8':[['شهادت امام حسن عسکری (ع)',1,'🕌','مذهبی']],
+ '3-17':[['میلاد پیامبر اکرم (ص) و امام جعفر صادق (ع)',1,'🌟','مذهبی']],
+ '4-8':[['میلاد امام حسن عسکری (ع)',0,'🌟','مذهبی']],
+ '6-20':[['میلاد حضرت زهرا (س) · روز مادر و روز زن',1,'🌷','مذهبی']],
+ '7-13':[['میلاد امام علی (ع) · روز پدر و روز مرد',1,'🦁','مذهبی']],
+ '7-27':[['مبعث پیامبر اکرم (ص)',1,'✨','مذهبی']],
+ '8-3':[['میلاد امام حسین (ع) و روز پاسدار',0,'🌹','مذهبی']],
+ '8-4':[['میلاد حضرت ابوالفضل (ع) و روز جانباز',0,'🛡️','مذهبی']],
+ '8-5':[['میلاد امام سجاد (ع)',0,'🌙','مذهبی']],
+ '8-11':[['میلاد حضرت علی‌اکبر (ع) · روز پسر و روز جوان',0,'👦','مذهبی']],
+ '8-15':[['میلاد امام زمان (عج) · نیمهٔ شعبان',1,'🌕','مذهبی']],
+ '9-1':[['آغاز ماه مبارک رمضان',0,'🌙','مذهبی']],
+ '9-15':[['میلاد امام حسن مجتبی (ع)',0,'🌿','مذهبی']],
+ '9-19':[['ضربت خوردن امام علی (ع) · شب قدر',0,'🕯️','مذهبی']],
+ '9-21':[['شهادت امام علی (ع) · شب قدر',1,'🖤','مذهبی']],
+ '9-23':[['شب قدر',0,'🌌','مذهبی']],
+ '10-1':[['عید سعید فطر',1,'🎉','مذهبی']],
+ '10-2':[['عید سعید فطر',1,'🎉','مذهبی']],
+ '10-17':[['روز فرهنگ پهلوانی و ورزش زورخانه‌ای',0,'🤼','مذهبی']],
+ '10-25':[['شهادت امام جعفر صادق (ع)',1,'🕌','مذهبی']],
+ '11-1':[['میلاد حضرت معصومه (س) · روز دختر',0,'🌸','مذهبی']],
+ '11-11':[['میلاد امام رضا (ع)',0,'🌟','مذهبی']],
+ '12-1':[['روز ازدواج · سالروز پیوند امام علی و حضرت زهرا',0,'💍','مذهبی']],
+ '12-9':[['روز عرفه',0,'🤲','مذهبی']],
+ '12-10':[['عید سعید قربان',1,'🐑','مذهبی']],
+ '12-18':[['عید سعید غدیر خم',1,'💚','مذهبی']],
+ '12-24':[['روز دحوالارض',0,'🌍','مذهبی']]
+};
+var GE={
+ '1-1':[['سال نو میلادی',0,'🎆','جهانی']],
+ '2-14':[['روز ولنتاین',0,'❤️','جهانی']],
+ '3-8':[['روز جهانی زن',0,'🌷','جهانی']],
+ '3-20':[['روز جهانی شادی',0,'😊','جهانی']],
+ '3-21':[['روز جهانی جنگل',0,'🌳','جهانی']],
+ '3-22':[['روز جهانی آب',0,'💧','جهانی']],
+ '4-7':[['روز جهانی سلامت',0,'⚕️','جهانی']],
+ '4-22':[['روز جهانی زمین',0,'🌍','جهانی']],
+ '4-23':[['روز جهانی کتاب',0,'📖','جهانی']],
+ '5-1':[['روز جهانی کارگر',0,'🛠️','جهانی']],
+ '5-16':[['روز جهانی پسر',0,'👦','جهانی']],
+ '5-31':[['روز جهانی بدون دخانیات',0,'🚭','جهانی']],
+ '6-1':[['روز جهانی والدین',0,'👪','جهانی']],
+ '6-5':[['روز جهانی محیط زیست',0,'🌱','جهانی']],
+ '6-12':[['روز جهانی مبارزه با کار کودکان',0,'🧒','جهانی']],
+ '8-12':[['روز جهانی جوانان',0,'🧑','جهانی']],
+ '9-8':[['روز جهانی سوادآموزی',0,'✏️','جهانی']],
+ '10-1':[['روز جهانی سالمندان',0,'🧓','جهانی']],
+ '10-5':[['روز جهانی معلم',0,'👩‍🏫','جهانی']],
+ '10-16':[['روز جهانی غذا',0,'🍞','جهانی']],
+ '11-19':[['روز جهانی مرد',0,'👨','جهانی']],
+ '11-20':[['روز جهانی کودک',0,'🧒','جهانی']],
+ '12-1':[['روز جهانی ایدز',0,'🎗️','جهانی']],
+ '12-3':[['روز جهانی معلولان',0,'♿','جهانی']],
+ '12-25':[['کریسمس',0,'🎄','جهانی']],
+ '12-31':[['شب سال نو میلادی',0,'🥂','جهانی']]
+};
+function nthWeekday(gy,gm,w,n){var f=wd(g2d(gy,gm,1));return 1+md(w-f+7,7)+(n-1)*7;}
+function gEvents(gy,gm,gd){
+  var out=(GE[gm+'-'+gd]||[]).map(function(e){return {t:e[0],h:e[1],i:e[2],cat:e[3],src:'میلادی'};});
+  if(gm===5&&gd===nthWeekday(gy,5,0,2)) out.push({t:'روز مادر (بین‌المللی)',h:0,i:'💐',cat:'جهانی',src:'میلادی'});
+  if(gm===6&&gd===nthWeekday(gy,6,0,3)) out.push({t:'روز پدر (بین‌المللی)',h:0,i:'👨‍👦',cat:'جهانی',src:'میلادی'});
+  if(gm===11&&gd===nthWeekday(gy,11,4,4)) out.push({t:'روز شکرگزاری',h:0,i:'🦃',cat:'جهانی',src:'میلادی'});
+  return out;
+}
+var EV_CACHE={};
+function dayEvents(jdn){
+  if(EV_CACHE[jdn]) return EV_CACHE[jdn];
+  var j=d2j(jdn),h=jd2isl(jdn),g=d2g(jdn),out=[];
+  (JE[j[1]+'-'+j[2]]||[]).forEach(function(e){out.push({t:e[0],h:e[1],i:e[2],cat:e[3],src:'شمسی'});});
+  (LE[h[1]+'-'+h[2]]||[]).forEach(function(e){out.push({t:e[0],h:e[1],i:e[2],cat:e[3],src:'قمری ≈'});});
+  out=out.concat(gEvents(g[0],g[1],g[2]));
+  if(wd(jdn)===5) out.push({t:'جمعه · تعطیل آخر هفته',h:1,i:'🕌',cat:'هفتگی',src:'هفتگی'});
+  EV_CACHE[jdn]=out;
+  return out;
+}
+function isHoliday(jdn){
+  if(wd(jdn)===5) return true;
+  var e=dayEvents(jdn),i;
+  for(i=0;i<e.length;i++){if(e[i].h) return true;}
+  return false;
+}
+
+var NOW=new Date();
+var TODAY_JDN=g2d(NOW.getFullYear(),NOW.getMonth()+1,NOW.getDate());
+var TODAY=d2j(TODAY_JDN);
+var TODAY_G=d2g(TODAY_JDN);
+var TODAY_H=jd2isl(TODAY_JDN);
+
+/* ================= 4. BACKGROUND (سبک، بدون پرپر) ================= */
+(function(){
+  var inner=$('spaceInner'); if(!inner||REDUCED) return;
+  var specs=[
+    {t:'cube',s:110,x:'7%',y:'16%',sp:'46s',d:'0s'},
+    {t:'cube',s:66,x:'81%',y:'11%',sp:'38s',d:'-6s'},
+    {t:'cube',s:140,x:'88%',y:'60%',sp:'62s',d:'-12s'},
+    {t:'cube',s:52,x:'14%',y:'70%',sp:'34s',d:'-3s'},
+    {t:'ring',s:300,x:'24%',y:'46%',sp:'90s'},
+    {t:'pyr',x:'60%',y:'76%'},{t:'pyr',x:'38%',y:'22%'}
+  ];
+  var tfaces=['translateZ','rotateY(180deg) translateZ','rotateY(90deg) translateZ','rotateY(-90deg) translateZ','rotateX(90deg) translateZ','rotateX(-90deg) translateZ'];
+  specs.forEach(function(sp){
+    if(sp.t==='cube'){
+      var c=el('div','cube');
+      c.style.width=sp.s+'px';c.style.height=sp.s+'px';c.style.left=sp.x;c.style.top=sp.y;
+      c.style.setProperty('--sp',sp.sp);c.style.animationDelay=sp.d;
+      var h=sp.s/2;
+      tfaces.forEach(function(tr){var f=el('div','f');f.style.transform=tr+'('+h+'px)';c.appendChild(f);});
+      inner.appendChild(c);
+    } else if(sp.t==='ring'){
+      var r=el('div','ring');r.style.width=sp.s+'px';r.style.height=sp.s+'px';r.style.left=sp.x;r.style.top=sp.y;
+      r.style.setProperty('--sp',sp.sp);inner.appendChild(r);
+    } else {
+      var p=el('div','pyr');p.style.left=sp.x;p.style.top=sp.y;inner.appendChild(p);
+    }
+  });
+})();
+
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  var p=$('prog');if(p)p.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+},{passive:true});
+
+if(window.IntersectionObserver){
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});
+  },{threshold:0,rootMargin:'0px 0px -8% 0px'});
+  var rnodes=document.querySelectorAll('.reveal');
+  for(var ri=0;ri<rnodes.length;ri++) io.observe(rnodes[ri]);
+  /* اطمینان: اگر به هر دلیلیobserver عمل نکرد، همه چیز نمایان شود */
+  setTimeout(function(){
+    var rest=document.querySelectorAll('.reveal:not(.in)');
+    for(var z=0;z<rest.length;z++) rest[z].classList.add('in');
+  },2500);
+  var navA=document.querySelectorAll('#navLinks a');
+  var secIo=new IntersectionObserver(function(en){
+    en.forEach(function(x){
+      if(x.isIntersecting){
+        for(var i=0;i<navA.length;i++) navA[i].classList.toggle('act',navA[i].getAttribute('href')==='#'+x.target.id);
+      }
+    });
+  },{rootMargin:'-42% 0px -52% 0px'});
+  ['clock','calc','calendar','events','convert','age','datemath','yearinfo'].forEach(function(id){var n=$(id);if(n)secIo.observe(n);});
+} else {
+  var r2=document.querySelectorAll('.reveal');
+  for(var kk=0;kk<r2.length;kk++) r2[kk].classList.add('in');
+}
+var tilts=document.querySelectorAll('[data-tilt]');
+for(var ti=0;ti<tilts.length;ti++){
+  (function(node){
+    if(REDUCED) return;
+    var pend=0,tx=0,ty=0;
+    node.style.transition='transform .18s ease-out';
+    node.addEventListener('pointermove',function(e){
+      var r=node.getBoundingClientRect();
+      tx=(e.clientX-r.left)/r.width-0.5; ty=(e.clientY-r.top)/r.height-0.5;
+      if(!pend){pend=requestAnimationFrame(function(){pend=0;
+        node.style.transform='rotateY('+(tx*5)+'deg) rotateX('+(-ty*5)+'deg)';
+      });}
+    });
+    node.addEventListener('pointerleave',function(){node.style.transform='';});
+  })(tilts[ti]);
+}
+
+/* ================= 5. CLOCK / HERO ================= */
+var lastSec=-1;
+function tickClock(){
+  var now=new Date();
+  var ss=now.getSeconds();
+  var jdn=g2d(now.getFullYear(),now.getMonth()+1,now.getDate());
+  var hh=now.getHours(),mm=now.getMinutes();
+  var H=$('clkH'),M=$('clkM'),S=$('clkS');
+  if(H)H.innerHTML=fa(pad(hh))+'<small>HOUR</small>';
+  if(M)M.innerHTML=fa(pad(mm))+'<small>MIN</small>';
+  if(S)S.innerHTML=fa(pad(ss))+'<small>SEC</small>';
+  var hE=$('handH'),mE=$('handM'),sE=$('handS');
+  if(hE)hE.style.transform='rotateZ('+((hh%12)*30+mm*0.5)+'deg)';
+  if(mE)mE.style.transform='rotateZ('+(mm*6+ss*0.1)+'deg)';
+  if(sE)sE.style.transform='rotateZ('+(ss*6)+'deg)';
+
+  if(ss!==lastSec){
+    lastSec=ss;
+    var j=d2j(jdn),g=d2g(jdn),h=jd2isl(jdn);
+    var a=$('clkDateFa');if(a)a.textContent=WK[wdFa(jdn)]+' · '+fa(j[2])+' '+JM[j[1]-1]+' '+fa(j[0]);
+    var b=$('clkDateG');if(b)b.textContent=GM_EN[g[1]-1]+' '+g[2]+', '+g[0];
+    var c=$('clkDateH');if(c)c.textContent=fa(h[2])+' '+HM[h[1]-1]+' '+fa(h[0]);
+    var f1=$('fc1');
+    if(f1){
+      f1.textContent=fa(j[2]); $('fc1s').textContent=JM[j[1]-1];
+      $('fc2').textContent=fa(j[1]); $('fc2s').textContent='ماه '+fa(j[0]);
+      $('fc3').textContent=fa(j[0]); $('fc3s').textContent='سال شمسی';
+      $('fc4').textContent=fa(pad(hh)); $('fc4s').textContent='ساعت محلی';
+      $('fc5').textContent=fa(pad(mm)); $('fc5s').textContent='دقیقه';
+      $('fc6').textContent=fa(pad(ss)); $('fc6s').textContent='ثانیه';
+    }
+    if(ss%5===0) paintTodayProgress(now,jdn,j);
+  }
+}
+var TP_ROWS=[];
+function buildTodayProgress(){
+  var host=$('todayProgress'); if(!host) return;
+  host.innerHTML=''; TP_ROWS=[];
+  for(var i=0;i<5;i++){
+    var lab=el('div','barlab');
+    var s1=el('span'); var s2=el('span','num');
+    lab.appendChild(s1); lab.appendChild(s2);
+    var bar=el('div','bar live'); var fill=el('i');
+    bar.appendChild(fill);
+    host.appendChild(lab); host.appendChild(bar);
+    TP_ROWS.push({lab:s1,val:s2,fill:fill});
+  }
+}
+function paintTodayProgress(now,jdn,j){
+  if(!TP_ROWS.length) buildTodayProgress();
+  if(!TP_ROWS.length) return;
+  var secs=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+  var monthLen=jLen(j[0],j[1]);
+  var seasonStart=[1,4,7,10][Math.floor((j[1]-1)/3)];
+  var seasonLen=jLen(j[0],seasonStart)+jLen(j[0],seasonStart+1)+jLen(j[0],seasonStart+2);
+  var dayInSeason=j[2],q;
+  for(q=j[1]-1;q>=seasonStart;q--) dayInSeason+=jLen(j[0],q);
+  var yearLen=isLeapJ(j[0])?366:365;
+  var vals=[
+    ['امروز',(secs/86400)*100],
+    ['این هفته',((wdFa(jdn)*86400+secs)/(7*86400))*100],
+    [JM[j[1]-1],(((j[2]-1)*86400+secs)/(monthLen*86400))*100],
+    ['فصل '+SEASON[j[1]-1],(dayInSeason/seasonLen)*100],
+    ['سال '+fa(j[0]),((jdn-j2d(j[0],1,1)+1)/yearLen)*100]
+  ];
+  for(var i=0;i<vals.length;i++){
+    var v=Math.max(0,Math.min(100,vals[i][1]));
+    TP_ROWS[i].lab.textContent=vals[i][0];
+    TP_ROWS[i].val.textContent=fa(v.toFixed(1))+'٪';
+    TP_ROWS[i].fill.style.width=v.toFixed(2)+'%';
+  }
+}
+tickClock();
+(function(){var e=$('navToday');if(e)e.innerHTML='<span>امروز</span><b class="num">'+fa(TODAY[2])+' '+JM[TODAY[1]-1]+'</b>';})();
+setInterval(tickClock,1000);
+
+(function heroStats(){
+  var host=$('heroStats'); if(!host) return;
+  var jEnd=j2d(TODAY[0],12,jLen(TODAY[0],12));
+  var gEnd=g2d(TODAY_G[0],12,31);
+  var nz=j2d(TODAY[0],1,1); if(nz<=TODAY_JDN) nz=j2d(TODAY[0]+1,1,1);
+  var stats=[
+    [faN(TODAY_JDN-j2d(TODAY[0],1,1)+1),'روز از سال '+fa(TODAY[0]),'سپری شده'],
+    [faN(jEnd-TODAY_JDN),'روز تا پایان '+fa(TODAY[0]),'باقی مانده'],
+    [faN(nz-TODAY_JDN),'روز تا نوروز '+fa(TODAY[0]+1),'شمارش معکوس'],
+    [faN(gEnd-TODAY_JDN),'روز تا '+fa(TODAY_G[0]+1)+' میلادی','سال نو'],
+    [fa(TODAY_H[0]),'سال هجری قمری',HM[TODAY_H[1]-1]],
+    [fa(TODAY_G[0]),'سال میلادی',GM_EN[TODAY_G[1]-1]]
+  ];
+  host.innerHTML='';
+  stats.forEach(function(s){
+    var d=el('div','stat');
+    d.innerHTML='<b class="num">'+s[0]+'</b><small>'+s[1]+'</small><em>'+s[2]+'</em>';
+    host.appendChild(d);
+  });
+  var cube=$('heroCube'),stage=$('stage');
+  if(cube&&stage&&!REDUCED){
+    var pend=0;
+    stage.addEventListener('pointermove',function(e){
+      var r=stage.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width-0.5,py=(e.clientY-r.top)/r.height-0.5;
+      if(!pend){pend=requestAnimationFrame(function(){pend=0;
+        cube.style.animationPlayState='paused';
+        cube.style.transform='rotateX('+(-py*40)+'deg) rotateY('+(px*60)+'deg)';
+      });}
+    });
+    stage.addEventListener('pointerleave',function(){cube.style.animationPlayState='running';cube.style.transform='';});
+  }
+})();
+
+/* ================= 6. STOPWATCH / TIMER / NOWRUZ ================= */
+(function timers(){
+  var swStart=0,swElapsed=0,swRun=false,swTimer=null,laps=[];
+  function fmtSw(ms){
+    var t=Math.max(0,Math.floor(ms));
+    var h=Math.floor(t/3600000),m=Math.floor(t%3600000/60000),s=Math.floor(t%60000/1000),cs=Math.floor(t%1000/10);
+    return pad(h)+':'+pad(m)+':'+pad(s)+'.'+pad(cs);
+  }
+  function swPaint(){
+    var ms=swElapsed+(swRun?(Date.now()-swStart):0);
+    var e=$('swTime');if(e)e.textContent=fa(fmtSw(ms));
+  }
+  var bs=$('swStart');
+  if(bs){
+    bs.addEventListener('click',function(){
+      if(swRun){swElapsed+=Date.now()-swStart;swRun=false;clearInterval(swTimer);bs.textContent='▶ ادامه';}
+      else{swStart=Date.now();swRun=true;swTimer=setInterval(swPaint,60);bs.textContent='⏸ توقف';}
+      swPaint();
+    });
+    $('swReset').addEventListener('click',function(){
+      swRun=false;swElapsed=0;clearInterval(swTimer);laps=[];bs.textContent='▶ شروع';swPaint();
+      $('swLaps').innerHTML='<div class="empty">هنوز دوری ثبت نشده است.</div>';
+    });
+    $('swLap').addEventListener('click',function(){
+      var ms=swElapsed+(swRun?(Date.now()-swStart):0);
+      laps.unshift(ms);
+      var host=$('swLaps');host.innerHTML='';
+      laps.slice(0,14).forEach(function(v,i){
+        var d=el('div','laprow');
+        d.innerHTML='<span>دور '+fa(laps.length-i)+'</span><b class="num">'+fa(fmtSw(v))+'</b>'+
+          (i<laps.length-1?'<em class="num">+'+fa(fmtSw(v-laps[i+1]))+'</em>':'<em>—</em>');
+        host.appendChild(d);
+      });
+    });
+    $('swLaps').innerHTML='<div class="empty">هنوز دوری ثبت نشده است.</div>';
+    swPaint();
+  }
+  var tmTotal=0,tmLeft=0,tmRun=false,tmTimer=null,C=2*Math.PI*52;
+  function tmRead(){
+    return (parseInt($('tmH').value,10)||0)*3600+(parseInt($('tmM').value,10)||0)*60+(parseInt($('tmS').value,10)||0);
+  }
+  function tmPaint(){
+    var v=Math.max(0,tmLeft);
+    var h=Math.floor(v/3600),m=Math.floor(v%3600/60),s=v%60;
+    var txt=(h>0?pad(h)+':':'')+pad(m)+':'+pad(s);
+    var d=$('tmTime');if(d)d.textContent=fa(txt);
+    var ring=$('tmRing');
+    if(ring) ring.style.strokeDashoffset=(C*(tmTotal>0?(1-v/tmTotal):0)).toFixed(1);
+  }
+  function tmStop(){tmRun=false;clearInterval(tmTimer);var b=$('tmStart');if(b)b.textContent='▶ شروع';}
+  if($('tmStart')){
+    tmTotal=tmRead();tmLeft=tmTotal;tmPaint();
+    ['tmH','tmM','tmS'].forEach(function(id){
+      $(id).addEventListener('input',function(){if(tmRun)return;tmTotal=tmRead();tmLeft=tmTotal;tmPaint();});
+    });
+    $('tmStart').addEventListener('click',function(){
+      if(tmRun){tmStop();return;}
+      if(tmLeft<=0){tmTotal=tmRead();tmLeft=tmTotal;}
+      if(tmTotal<=0)return;
+      tmRun=true;this.textContent='⏸ توقف';
+      var last=Date.now();
+      tmTimer=setInterval(function(){
+        var now=Date.now();tmLeft-=Math.round((now-last)/1000);last=now;
+        if(tmLeft<=0){tmLeft=0;tmPaint();tmStop();tmFlash();return;}
+        tmPaint();
+      },1000);
+    });
+    $('tmReset').addEventListener('click',function(){tmStop();tmTotal=tmRead();tmLeft=tmTotal;tmPaint();});
+    [['tm5',300],['tm10',600],['tm25',1500],['tm45',2700]].forEach(function(p){
+      var b=$(p[0]);
+      if(b)b.addEventListener('click',function(){
+        tmStop();tmTotal=p[1];tmLeft=p[1];
+        $('tmH').value=Math.floor(p[1]/3600);
+        $('tmM').value=Math.floor(p[1]%3600/60);
+        $('tmS').value=p[1]%60;
+        tmPaint();
+      });
+    });
+  }
+  function tmFlash(){
+    var box=$('tmBox');if(!box)return;
+    box.classList.add('done');
+    var d=$('tmTime');if(d)d.textContent='پایان! 🎉';
+    setTimeout(function(){box.classList.remove('done');tmTotal=tmRead();tmLeft=tmTotal;tmPaint();},4000);
+  }
+  function nzTick(){
+    var now=new Date();
+    var jdn=g2d(now.getFullYear(),now.getMonth()+1,now.getDate());
+    var j=d2j(jdn);
+    var nz=j2d(j[0],1,1);
+    if(nz<=jdn) nz=j2d(j[0]+1,1,1);
+    var gd=d2g(nz);
+    var target=new Date(gd[0],gd[1]-1,gd[2],0,0,0,0).getTime();
+    var ms=target-now.getTime();
+    if(ms<0)ms=0;
+    var D=Math.floor(ms/86400000),H=Math.floor(ms%86400000/3600000),
+        M=Math.floor(ms%3600000/60000),S=Math.floor(ms%60000/1000);
+    var set=function(id,v){var e=$(id);if(e)e.textContent=fa(pad(v));};
+    set('nzD',D);set('nzH',H);set('nzM',M);set('nzS',S);
+    var lbl=$('nzYear');if(lbl)lbl.textContent='نوروز '+fa(j[0]+1);
+  }
+  nzTick();setInterval(nzTick,1000);
+})();
+
+/* ================= 7. CALCULATOR ================= */
+(function calc(){
+  var resEl=$('res');if(!resEl)return;
+  var exprEl=$('expr'),histEl=$('histList');
+  var expr='',res='0',hist=[],sci=false,faMode=true,deg=true;
+  var FUNCS={sin:1,cos:1,tan:1,asin:1,acos:1,atan:1,sinh:1,cosh:1,tanh:1,sqrt:1,cbrt:1,ln:1,log:1,abs:1,exp:1,fact:1,neg:1,pct:1,inv:1};
+  var PREC={'+':1,'-':1,'*':2,'/':2,'^':4};
+  function isD(x){return x>='0'&&x<='9';}
+  function tokenize(s){
+    var out=[],i=0,c,j;
+    while(i<s.length){
+      c=s.charAt(i);
+      if(c===' '){i++;continue;}
+      if(isD(c)||c==='.'){j=i;while(j<s.length&&(isD(s.charAt(j))||s.charAt(j)==='.'))j++;out.push({t:'num',v:parseFloat(s.slice(i,j))});i=j;continue;}
+      if(/[a-zA-Z]/.test(c)){j=i;while(j<s.length&&/[a-zA-Z]/.test(s.charAt(j)))j++;out.push({t:'id',v:s.slice(i,j).toLowerCase()});i=j;continue;}
+      out.push({t:'op',v:c});i++;
+    }
+    return out;
+  }
+  function toRPN(tok){
+    var out=[],ops=[],prev=null,i,t,c,top,p1,p2;
+    for(i=0;i<tok.length;i++){
+      t=tok[i];
+      if(t.t==='num'){out.push(t);}
+      else if(t.t==='id'){
+        if(FUNCS[t.v])ops.push({t:'fn',v:t.v});
+        else if(t.v==='pi')out.push({t:'num',v:Math.PI});
+        else if(t.v==='e')out.push({t:'num',v:Math.E});
+        else throw new Error('id');
+      } else {
+        c=t.v;
+        if(c==='('){ops.push(t);}
+        else if(c===')'){
+          while(ops.length&&ops[ops.length-1].v!=='(')out.push(ops.pop());
+          if(!ops.length)throw new Error('paren');
+          ops.pop();
+          if(ops.length&&ops[ops.length-1].t==='fn')out.push(ops.pop());
+        }
+        else if(c==='-'&&(prev===null||(prev.t==='op'&&prev.v!==')')))ops.push({t:'fn',v:'neg'});
+        else if(c==='+'&&(prev===null||(prev.t==='op'&&prev.v!==')'))){}
+        else if(c==='%')out.push({t:'fn',v:'pct'});
+        else{
+          while(ops.length){
+            top=ops[ops.length-1];
+            if(top.t==='fn'){out.push(ops.pop());continue;}
+            if(top.v==='(')break;
+            p1=PREC[c]||0;p2=PREC[top.v]||0;
+            if(p2>p1||(p2===p1&&c!=='^'))out.push(ops.pop());else break;
+          }
+          ops.push(t);
+        }
+      }
+      prev=t;
+    }
+    while(ops.length){var o=ops.pop();if(o.v==='(')throw new Error('paren');out.push(o);}
+    return out;
+  }
+  function factFn(x){
+    if(x<0||x!==Math.floor(x))throw new Error('fact');
+    if(x>170)return Infinity;
+    var r=1,i;for(i=2;i<=x;i++)r*=i;return r;
+  }
+  function rad(x){return deg?x*Math.PI/180:x;}
+  function unrad(x){return deg?x*180/Math.PI:x;}
+  function evalRPN(rpn){
+    var st=[],i,t,b,a,f,v,x;
+    for(i=0;i<rpn.length;i++){
+      t=rpn[i];
+      if(t.t==='num')st.push(t.v);
+      else if(t.t==='op'){
+        b=st.pop();a=st.pop();
+        if(a===undefined||b===undefined)throw new Error('expr');
+        if(t.v==='+')st.push(a+b);
+        else if(t.v==='-')st.push(a-b);
+        else if(t.v==='*')st.push(a*b);
+        else if(t.v==='/'){if(b===0)throw new Error('div0');st.push(a/b);}
+        else if(t.v==='^')st.push(Math.pow(a,b));
+        else throw new Error('op');
+      } else {
+        f=t.v;
+        if(f==='neg'){v=st.pop();if(v===undefined)throw new Error('expr');st.push(-v);}
+        else if(f==='pct'){v=st.pop();st.push(v/100);}
+        else{
+          x=st.pop();if(x===undefined)throw new Error('expr');
+          if(f==='sin')st.push(Math.sin(rad(x)));
+          else if(f==='cos')st.push(Math.cos(rad(x)));
+          else if(f==='tan')st.push(Math.tan(rad(x)));
+          else if(f==='asin')st.push(unrad(Math.asin(x)));
+          else if(f==='acos')st.push(unrad(Math.acos(x)));
+          else if(f==='atan')st.push(unrad(Math.atan(x)));
+          else if(f==='sinh')st.push(Math.sinh(x));
+          else if(f==='cosh')st.push(Math.cosh(x));
+          else if(f==='tanh')st.push(Math.tanh(x));
+          else if(f==='sqrt'){if(x<0)throw new Error('sqrt');st.push(Math.sqrt(x));}
+          else if(f==='cbrt')st.push(x<0?-Math.pow(-x,1/3):Math.pow(x,1/3));
+          else if(f==='ln'){if(x<=0)throw new Error('ln');st.push(Math.log(x));}
+          else if(f==='log'){if(x<=0)throw new Error('log');st.push(Math.log(x)/Math.LN10);}
+          else if(f==='abs')st.push(Math.abs(x));
+          else if(f==='exp')st.push(Math.exp(x));
+          else if(f==='fact')st.push(factFn(x));
+          else if(f==='inv'){if(x===0)throw new Error('inv');st.push(1/x);}
+          else throw new Error('fn');
+        }
+      }
+    }
+    if(st.length!==1)throw new Error('expr');
+    return st[0];
+  }
+  function compute(s){
+    var norm=String(s)
+      .replace(/\u00D7/g,'*').replace(/\u00F7/g,'/').replace(/\u2212/g,'-')
+      .replace(/\u03C0/g,'pi').replace(/\u221A/g,'sqrt').replace(/\u066B/g,'.')
+      .replace(/[۰-۹]/g,function(c){return String(c.charCodeAt(0)-0x06F0);})
+      .replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-0x0660);});
+    if(!norm.trim())throw new Error('empty');
+    return evalRPN(toRPN(tokenize(norm)));
+  }
+  function fmtOut(v){
+    if(typeof v!=='number'||isNaN(v))return 'خطا';
+    if(!isFinite(v))return v>0?'∞':'-∞';
+    var av=Math.abs(v),r,s;
+    if(av>=1e12||(av<1e-9&&av!==0)) r=v.toExponential(8);
+    else r=parseFloat(v.toPrecision(12));
+    s=String(r);
+    return faMode?fa(s):s;
+  }
+  function render(){
+    resEl.textContent=res;
+    exprEl.textContent=expr?(faMode?fa(expr):expr):' ';
+    var m=$('calcMode');
+    if(m)m.textContent=(sci?'حالت علمی · ':'حالت استاندارد · ')+(deg?'درجه DEG':'رادیان RAD');
+  }
+  function drawHist(){
+    if(!histEl)return;
+    if(!hist.length){histEl.innerHTML='<div class="empty">هنوز محاسبه‌ای ثبت نشده است.<br>روی هر مورد کلیک کنید تا برگردد.</div>';return;}
+    histEl.innerHTML='';
+    hist.forEach(function(h){
+      var d=el('div','hist-item');
+      d.innerHTML='<div class="he">'+(faMode?fa(h.e):h.e)+' =</div><div class="hr">'+h.r+'</div>';
+      d.addEventListener('click',function(){expr=h.e;res=h.r;render();});
+      histEl.appendChild(d);
+    });
+  }
+  function push(v){expr+=v;try{res=fmtOut(compute(expr));}catch(e){res='…';}render();}
+  function equals(){
+    if(!expr)return;
+    try{
+      var r=compute(expr),out=fmtOut(r);
+      hist.unshift({e:expr,r:out});
+      if(hist.length>40)hist.pop();
+      drawHist();
+      expr=String(Math.round(r*1e10)/1e10);
+      res=out;render();
+    }catch(e){res='خطا ⚠';render();}
+  }
+  function act(a){
+    if(a==='ac'){expr='';res=faMode?'۰':'0';render();return;}
+    if(a==='back'){expr=expr.slice(0,-1);if(!expr)res=faMode?'۰':'0';else{try{res=fmtOut(compute(expr));}catch(e){res='…';}}render();return;}
+    if(a==='neg'){
+      if(!expr)expr='-';
+      else{try{var v=compute(expr);expr=String(-v);res=fmtOut(-v);}catch(e){expr='-'+expr;}}
+      render();return;
+    }
+    if(a==='='){equals();return;}
+    push(a);
+  }
+  var MAIN=[
+    ['AC','danger','ac'],['⌫','danger','back'],['%','op','%'],['÷','op','/'],
+    ['۷','','7'],['۸','','8'],['۹','','9'],['×','op','*'],
+    ['۴','','4'],['۵','','5'],['۶','','6'],['−','op','-'],
+    ['۱','','1'],['۲','','2'],['۳','','3'],['+','op','+'],
+    ['±','','neg'],['۰','','0'],['٫','','.'],['=','eq','=']
+  ];
+  var SCI=[
+    ['sin','op','sin('],['cos','op','cos('],['tan','op','tan('],['√','op','sqrt('],['x²','op','^2'],['xʸ','op','^'],
+    ['ln','op','ln('],['log','op','log('],['n!','op','fact('],['1/x','op','inv('],['|x|','op','abs('],['π','op','pi'],
+    ['(','op','('],[')','op',')'],['e','op','e'],['∛','op','cbrt('],['sinh','op','sinh('],['cosh','op','cosh(']
+  ];
+  function buildKeys(host,arr){
+    if(!host)return;host.innerHTML='';
+    arr.forEach(function(k){
+      var b=el('button','key'+(k[1]?' '+k[1]:''),k[0]);
+      b.type='button';
+      b.addEventListener('click',function(){act(k[2]);b.classList.add('hit');setTimeout(function(){b.classList.remove('hit');},110);});
+      host.appendChild(b);
+    });
+  }
+  buildKeys($('mainKeys'),MAIN);
+  buildKeys($('sciKeys'),SCI);
+  document.addEventListener('keydown',function(e){
+    var t=e.target;
+    if(t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+    var bd=$('backdrop');
+    if(bd&&bd.classList.contains('on'))return;
+    var k=e.key;
+    if(k>='0'&&k<='9'){act(k);e.preventDefault();}
+    else if(k==='.'){act('٫');e.preventDefault();}
+    else if('+-*/%^()'.indexOf(k)>-1){act(k);e.preventDefault();}
+    else if(k==='Enter'||k==='='){act('=');e.preventDefault();}
+    else if(k==='Backspace'){act('back');e.preventDefault();}
+    else if(k==='Escape'){act('ac');}
+  });
+  var ts=$('tglSci');
+  if(ts)ts.addEventListener('click',function(){sci=!sci;this.classList.toggle('on',sci);$('sciKeys').style.display=sci?'grid':'none';});
+  var tf=$('tglFa');
+  if(tf)tf.addEventListener('click',function(){faMode=!faMode;this.classList.toggle('on',faMode);try{res=expr?fmtOut(compute(expr)):(faMode?'۰':'0');}catch(e){}render();});
+  var td=$('tglDeg');
+  if(td)td.addEventListener('click',function(){deg=!deg;this.classList.toggle('on',!deg);try{if(expr)res=fmtOut(compute(expr));}catch(e){}render();});
+  var ch=$('clearHist');
+  if(ch)ch.addEventListener('click',function(){hist=[];drawHist();});
+  drawHist();render();
+})();
+
+/* ================= 8. CALENDAR ================= */
+var CAL={y:TODAY[0],m:TODAY[1],sel:TODAY_JDN};
+function clampCal(){
+  if(CAL.y<TODAY[0]-30)CAL.y=TODAY[0]-30;
+  if(CAL.y>TODAY[0]+30)CAL.y=TODAY[0]+30;
+}
+function stepCal(n){
+  CAL.m+=n;
+  while(CAL.m<1){CAL.m+=12;CAL.y--;}
+  while(CAL.m>12){CAL.m-=12;CAL.y++;}
+  clampCal();renderCal();
+}
+function jumpTo(jdn){
+  var j=d2j(jdn);
+  CAL.y=j[0];CAL.m=j[1];CAL.sel=jdn;renderCal();openDay(jdn);
+}
+function renderCal(){
+  var yh=$('calYear'),mh=$('calMonth'),grid=$('daysGrid');
+  if(!grid)return;
+  yh.value=CAL.y;mh.value=CAL.m;
+  $('calMonthName').textContent=JM[CAL.m-1]+' '+fa(CAL.y);
+  var first=j2d(CAL.y,CAL.m,1);
+  var len=jLen(CAL.y,CAL.m);
+  var lead=wdFa(first);
+  var fg=d2g(first),lg=d2g(j2d(CAL.y,CAL.m,len));
+  $('calGregRange').textContent='میلادی: '+fa(fg[2])+' '+GM[fg[1]-1]+' تا '+fa(lg[2])+' '+GM[lg[1]-1]+' '+fa(lg[0]);
+  var html='',i,d;
+  for(i=0;i<lead;i++) html+='<div class="day other"><div class="dn">&nbsp;</div></div>';
+  for(d=1;d<=len;d++){
+    var jdn=j2d(CAL.y,CAL.m,d);
+    var g=d2g(jdn);
+    var evs=dayEvents(jdn);
+    var cls='day',hasHol=false;
+    for(i=0;i<evs.length;i++){if(evs[i].h){hasHol=true;break;}}
+    if(hasHol)cls+=' hol';
+    if(jdn===TODAY_JDN)cls+=' today';
+    if(jdn===CAL.sel)cls+=' sel';
+    var dots='';
+    for(i=0;i<Math.min(evs.length,3);i++)dots+='<i></i>';
+    var evHtml=evs.length?'<div class="ev">'+evs[0].i+' '+evs[0].t+'</div>':'';
+    html+='<div class="'+cls+'" data-jdn="'+jdn+'"><div class="dn num">'+fa(d)+'</div>'+
+      '<div class="gd num">'+fa(g[2])+'</div>'+evHtml+'<div class="dots">'+dots+'</div></div>';
+  }
+  var trail=md(7-md(lead+len,7),7);
+  for(i=0;i<trail;i++) html+='<div class="day other"><div class="dn">&nbsp;</div></div>';
+  grid.innerHTML=html;
+  grid.onclick=function(e){
+    var t=e.target;
+    while(t&&t!==grid&&!t.getAttribute)t=t.parentNode;
+    if(!t||t===grid)return;
+    var v=t.getAttribute('data-jdn');
+    if(v) jumpTo(parseInt(v,10));
+  };
+  renderMonthEvents();
+  renderUpcoming();
+  renderTodayCard();
+}
+function renderMonthEvents(){
+  var host=$('monthEvents');if(!host)return;
+  var len=jLen(CAL.y,CAL.m),found=[],d;
+  for(d=1;d<=len;d++){
+    var jdn=j2d(CAL.y,CAL.m,d);
+    var evs=dayEvents(jdn);
+    for(var q=0;q<evs.length;q++){
+      if(evs[q].cat==='هفتگی')continue;
+      found.push({jdn:jdn,e:evs[q],d:d});
+    }
+  }
+  if(!found.length){host.innerHTML='<div class="empty">در این ماه مناسبت ثبت‌شده‌ای نیست.</div>';return;}
+  host.innerHTML='';
+  found.forEach(function(f){
+    var r=el('div','evrow'+(f.e.h?' h':''));
+    r.innerHTML='<div class="ed num">'+fa(f.d)+'</div><div class="et">'+f.e.i+' '+f.e.t+
+      '<em>'+f.e.cat+' · تقویم '+f.e.src+'</em></div><div class="ec">'+WK[wdFa(f.jdn)]+'</div>';
+    r.addEventListener('click',function(){jumpTo(f.jdn);});
+    host.appendChild(r);
+  });
+}
+function collect(from,maxCount,maxScan){
+  var out=[],jdn=from,limit=from+(maxScan||700),i;
+  while(out.length<maxCount&&jdn<limit){
+    var j=d2j(jdn),evs=dayEvents(jdn);
+    for(i=0;i<evs.length;i++){
+      if(evs[i].cat==='هفتگی')continue;
+      if(out.length<maxCount)out.push({jdn:jdn,e:evs[i],j:j});
+    }
+    jdn++;
+  }
+  return out;
+}
+function renderUpcoming(){
+  var host=$('upcoming');if(!host)return;
+  host.innerHTML='';
+  collect(TODAY_JDN,9,420).forEach(function(f){
+    var diff=f.jdn-TODAY_JDN;
+    var r=el('div','evrow'+(f.e.h?' h':''));
+    r.innerHTML='<div class="ed num">'+fa(f.j[2])+'</div><div class="et">'+f.e.i+' '+f.e.t+
+      '<em>'+JM[f.j[1]-1]+' '+fa(f.j[0])+' · '+f.e.cat+'</em></div>'+
+      '<div class="ec">'+(diff===0?'امروز':fa(diff)+' روز')+'</div>';
+    r.addEventListener('click',function(){jumpTo(f.jdn);$('calendar').scrollIntoView({behavior:'smooth'});});
+    host.appendChild(r);
+  });
+}
+function renderTodayCard(){
+  var ev=dayEvents(TODAY_JDN);
+  $('tWeek').textContent=WK[wdFa(TODAY_JDN)];
+  $('tDay').textContent=fa(TODAY[2]);
+  $('tFull').textContent=fa(TODAY[2])+' '+JM[TODAY[1]-1]+' '+fa(TODAY[0])+' · '+fa(TODAY_G[2])+' '+GM[TODAY_G[1]-1]+' '+fa(TODAY_G[0]);
+  var box=$('tEvents');box.innerHTML='';
+  if(!ev.length)box.appendChild(el('span','tag','🌤️ بدون مناسبت'));
+  else ev.slice(0,4).forEach(function(e){box.appendChild(el('span','tag'+(e.h?' r':''),e.i+' '+e.t));});
+}
+(function initCal(){
+  var mh=$('calMonth'),yh=$('calYear'),wh=$('wkHead');
+  if(!mh||!yh||!wh)return;
+  var i,y;
+  for(i=0;i<12;i++)mh.appendChild(new Option(fa(i+1)+' · '+JM[i],i+1));
+  for(y=TODAY[0]-30;y<=TODAY[0]+30;y++)yh.appendChild(new Option(fa(y),y));
+  wh.innerHTML='';
+  WKS.forEach(function(n){wh.appendChild(el('div',null,n));});
+  $('prevM').addEventListener('click',function(){stepCal(-1);});
+  $('nextM').addEventListener('click',function(){stepCal(1);});
+  $('prevY').addEventListener('click',function(){CAL.y--;clampCal();renderCal();});
+  $('nextY').addEventListener('click',function(){CAL.y++;clampCal();renderCal();});
+  $('todayBtn').addEventListener('click',function(){CAL.y=TODAY[0];CAL.m=TODAY[1];CAL.sel=TODAY_JDN;renderCal();});
+  yh.addEventListener('change',function(){CAL.y=+this.value;renderCal();});
+  mh.addEventListener('change',function(){CAL.m=+this.value;renderCal();});
+  $('openTodayDetail').addEventListener('click',function(){jumpTo(TODAY_JDN);});
+  $('copyToday').addEventListener('click',function(){
+    var txt=WK[wdFa(TODAY_JDN)]+' '+TODAY[2]+' '+JM[TODAY[1]-1]+' '+TODAY[0]+' | '+TODAY_G[0]+'-'+pad(TODAY_G[1])+'-'+pad(TODAY_G[2])+' | '+TODAY_H[0]+'/'+TODAY_H[1]+'/'+TODAY_H[2];
+    var btn=this;
+    function done(){btn.textContent='کپی شد ✓';setTimeout(function(){btn.textContent='📋 کپی تاریخ';},1600);}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,done);
+    else done();
+  });
+  renderCal();
+})();
+
+/* ================= 9. EVENTS TIMELINE ================= */
+var EVFILTER='all',EVSEARCH='',EVSCAN=140;
+function paintEvents(){
+  var host=$('eventsTimeline');if(!host)return;
+  var list=collect(TODAY_JDN,EVSCAN,EVSCAN*3+520);
+  if(EVFILTER==='hol')list=list.filter(function(f){return f.e.h;});
+  else if(EVFILTER!=='all')list=list.filter(function(f){return f.e.cat===EVFILTER;});
+  if(EVSEARCH)list=list.filter(function(f){return f.e.t.indexOf(EVSEARCH)>-1;});
+  if(!list.length){host.innerHTML='<div class="empty">موردی با این فیلتر پیدا نشد. عبارت دیگری را امتحان کنید.</div>';return;}
+  var html='';
+  list.slice(0,EVSCAN).forEach(function(f){
+    var g=d2g(f.jdn),h=jd2isl(f.jdn),diff=f.jdn-TODAY_JDN;
+    html+='<div class="tl-card'+(f.e.h?' h':'')+'" data-jdn="'+f.jdn+'">'+
+      '<div class="tl-date"><b class="num">'+fa(f.j[2])+'</b><small>'+JM[f.j[1]-1]+'</small><em class="num">'+fa(f.j[0])+'</em></div>'+
+      '<div class="tl-body"><h4>'+f.e.i+' '+f.e.t+'</h4>'+
+      '<div class="tl-meta"><span>📅 '+WK[wdFa(f.jdn)]+'</span><span>🌍 '+fa(g[2])+' '+GM[g[1]-1]+' '+fa(g[0])+'</span>'+
+      '<span>🌙 '+fa(h[2])+' '+HM[h[1]-1]+'</span><span>🏷 '+f.e.cat+'</span></div></div>'+
+      '<div class="tl-cd'+(diff===0?' now':'')+'"><b class="num">'+(diff===0?'امروز':fa(diff))+'</b><small>'+(diff===0?'همین امروز!':'روز مانده')+'</small></div>'+
+      '</div>';
+  });
+  host.innerHTML=html;
+}
+(function initEvents(){
+  var host=$('eventsTimeline');if(!host)return;
+  var chips=[['همهٔ مناسبت‌ها','all'],['🔴 تعطیلات رسمی','hol'],['🇮🇷 ملی','ملی'],['🕌 مذهبی (قمری)','مذهبی'],['🌍 جهانی','جهانی'],['📖 فرهنگی','فرهنگی']];
+  var cw=$('evChips');cw.innerHTML='';
+  chips.forEach(function(c,idx){
+    var b=el('button','chip'+(idx===0?' on':''),c[0]);
+    b.type='button';
+    b.addEventListener('click',function(){
+      EVFILTER=c[1];
+      for(var i=0;i<cw.children.length;i++)cw.children[i].classList.remove('on');
+      b.classList.add('on');
+      paintEvents();
+    });
+    cw.appendChild(b);
+  });
+  var st=null;
+  $('evSearch').addEventListener('input',function(){
+    var v=this.value.trim();
+    clearTimeout(st);
+    st=setTimeout(function(){EVSEARCH=v;paintEvents();},220);
+  });
+  $('evMore').addEventListener('click',function(){EVSCAN+=70;paintEvents();});
+  host.addEventListener('click',function(e){
+    var t=e.target;
+    while(t&&t!==host){
+      if(t.getAttribute&&t.getAttribute('data-jdn')){jumpTo(parseInt(t.getAttribute('data-jdn'),10));return;}
+      t=t.parentNode;
+    }
+  });
+  paintEvents();
+})();
+
+/* ================= 10. CONVERTER ================= */
+var CV_LOCK=false;
+function setJdn(jdn){
+  CV_LOCK=true;
+  var j=d2j(jdn),g=d2g(jdn),h=jd2isl(jdn);
+  $('jD').value=j[2];$('jM').value=j[1];$('jY').value=j[0];
+  $('gD').value=g[2];$('gM').value=g[1];$('gY').value=g[0];
+  $('hD').value=h[2];$('hM').value=h[1];$('hY').value=h[0];
+  CV_LOCK=false;
+  paintConv(jdn);
+}
+function syncFrom(which){
+  if(CV_LOCK)return;
+  var jdn=TODAY_JDN;
+  try{
+    if(which==='j'){
+      var y=+$('jY').value,m=+$('jM').value,d=+$('jD').value;
+      if(!y||!m||!d)return;
+      if(y<1200||y>1600)return;
+      m=Math.max(1,Math.min(12,m));
+      $('jD').max=jLen(y,m);
+      d=Math.max(1,Math.min(jLen(y,m),d));
+      jdn=j2d(y,m,d);
+    } else if(which==='g'){
+      var gy=+$('gY').value,gm2=+$('gM').value,gd=+$('gD').value;
+      if(!gy||!gm2||!gd)return;
+      if(gy<1800||gy>2200)return;
+      gm2=Math.max(1,Math.min(12,gm2));
+      $('gD').max=gLen(gy,gm2);
+      gd=Math.max(1,Math.min(gLen(gy,gm2),gd));
+      jdn=g2d(gy,gm2,gd);
+    } else {
+      var hy=+$('hY').value,hm2=+$('hM').value,hd=+$('hD').value;
+      if(!hy||!hm2||!hd)return;
+      if(hy<1300||hy>1500)return;
+      hm2=Math.max(1,Math.min(12,hm2));
+      $('hD').max=hLen(hy,hm2);
+      hd=Math.max(1,Math.min(hLen(hy,hm2),hd));
+      jdn=isl2jd(hy,hm2,hd);
+    }
+  }catch(e){return;}
+  CV_LOCK=true;
+  var j=d2j(jdn),g=d2g(jdn),h=jd2isl(jdn);
+  if(which!=='j'){$('jD').value=j[2];$('jM').value=j[1];$('jY').value=j[0];}
+  if(which!=='g'){$('gD').value=g[2];$('gM').value=g[1];$('gY').value=g[0];}
+  if(which!=='h'){$('hD').value=h[2];$('hM').value=h[1];$('hY').value=h[0];}
+  CV_LOCK=false;
+  paintConv(jdn);
+}
+function paintConv(jdn){
+  var j=d2j(jdn),g=d2g(jdn),h=jd2isl(jdn),i;
+  $('outJ').textContent=WK[wdFa(jdn)]+'، '+fa(j[2])+' '+JM[j[1]-1]+' '+fa(j[0]);
+  $('outG').textContent=WK[wdFa(jdn)]+'، '+fa(g[2])+' '+GM[g[1]-1]+' '+fa(g[0])+'  ('+GM_EN[g[1]-1]+' '+g[2]+', '+g[0]+')';
+  $('outH').textContent=fa(h[2])+' '+HM[h[1]-1]+' '+fa(h[0])+' هجری قمری';
+  var evs=[],all=dayEvents(jdn);
+  for(i=0;i<all.length;i++){if(all[i].cat!=='هفتگی')evs.push(all[i]);}
+  var tags=$('convTags');
+  var th='<span class="tag">📅 '+WK[wdFa(jdn)]+'</span>'+
+    '<span class="tag">🍂 فصل '+SEASON[j[1]-1]+'</span>'+
+    '<span class="tag">♈ برج '+ZOD[j[1]-1]+'</span>'+
+    '<span class="tag">🐉 سال '+ANIM[md(j[0],12)]+'</span>'+
+    '<span class="tag">🔢 روز جولیان '+fa(jdn)+'</span>'+
+    '<span class="tag">📆 روز '+fa(jdn-j2d(j[0],1,1)+1)+' از '+fa(isLeapJ(j[0])?366:365)+'</span>';
+  if(isLeapJ(j[0]))th+='<span class="tag">✨ سال کبیسهٔ شمسی</span>';
+  if(!evs.length)th+='<span class="tag">🌤️ بدون مناسبت</span>';
+  evs.forEach(function(e){th+='<span class="tag'+(e.h?' r':'')+'">'+e.i+' '+e.t+'</span>';});
+  tags.innerHTML=th;
+  var box=$('convMini');
+  var firstG=g2d(g[0],g[1],1),lead=wdFa(firstG),gl=gLen(g[0],g[1]),mh2='';
+  WKS.forEach(function(n){mh2+='<div class="gh">'+n+'</div>';});
+  for(i=0;i<lead;i++)mh2+='<div class="gc"></div>';
+  for(i=1;i<=gl;i++){
+    var cls='gc';
+    if(wd(firstG+i-1)===0)cls+=' sun';
+    if(gEvents(g[0],g[1],i).length)cls+=' ev';
+    if(i===g[2])cls+=' hit';
+    mh2+='<div class="'+cls+'">'+fa(i)+'</div>';
+  }
+  box.innerHTML=mh2;
+  $('convMiniTitle').textContent='🌍 '+GM[g[1]-1]+' '+fa(g[0])+' · '+GM_EN[g[1]-1]+' '+g[0];
+}
+(function initConv(){
+  if(!$('jM'))return;
+  var i;
+  for(i=0;i<12;i++)$('jM').appendChild(new Option(JM[i],i+1));
+  for(i=0;i<12;i++)$('gM').appendChild(new Option(GM[i],i+1));
+  for(i=0;i<12;i++)$('hM').appendChild(new Option(HM[i],i+1));
+  ['jD','jM','jY'].forEach(function(id){$(id).addEventListener('input',function(){syncFrom('j');});$(id).addEventListener('change',function(){syncFrom('j');});});
+  ['gD','gM','gY'].forEach(function(id){$(id).addEventListener('input',function(){syncFrom('g');});$(id).addEventListener('change',function(){syncFrom('g');});});
+  ['hD','hM','hY'].forEach(function(id){$(id).addEventListener('input',function(){syncFrom('h');});$(id).addEventListener('change',function(){syncFrom('h');});});
+  $('convToday').addEventListener('click',function(){setJdn(TODAY_JDN);});
+  $('convNowruz').addEventListener('click',function(){var n=j2d(TODAY[0],1,1);if(n<=TODAY_JDN)n=j2d(TODAY[0]+1,1,1);setJdn(n);});
+  $('convYalda').addEventListener('click',function(){var n=j2d(TODAY[0],9,30);if(n<TODAY_JDN)n=j2d(TODAY[0]+1,9,30);setJdn(n);});
+  $('convXmas').addEventListener('click',function(){var x=g2d(TODAY_G[0],12,25);if(x<TODAY_JDN)x=g2d(TODAY_G[0]+1,12,25);setJdn(x);});
+  setJdn(TODAY_JDN);
+})();
+
+/* ================= 11. AGE ================= */
+var calMode={a:'j',b:'j'},refMode='today';
+function switchTab(t){
+  var tabs=document.querySelectorAll('.tab'),i;
+  for(i=0;i<tabs.length;i++)tabs[i].classList.toggle('on',tabs[i].getAttribute('data-tab')===t);
+  $('paneOne').style.display=(t==='one')?'grid':'none';
+  $('paneTwo').style.display=(t==='two')?'grid':'none';
+}
+function fillMonths(id,mode){
+  var s=$(id);if(!s)return;
+  var arr=(mode==='j')?JM:GM,i;
+  s.innerHTML='';
+  for(i=0;i<12;i++)s.appendChild(new Option(arr[i],i+1));
+}
+function convertExisting(ids,fromMode,toMode){
+  if(fromMode===toMode)return;
+  var d=+$(ids[0]).value||1,m=+$(ids[1]).value||1,y=+$(ids[2]).value||1400,jdn;
+  try{jdn=(fromMode==='j')?j2d(y,m,d):g2d(y,m,d);}catch(e){return;}
+  var out=(toMode==='j')?d2j(jdn):d2g(jdn);
+  $(ids[0]).value=out[2];$(ids[1]).value=out[1];$(ids[2]).value=out[0];
+}
+function readForm(prefix,mode){
+  var d=+$(prefix+'D').value||1,m=+$(prefix+'M').value||1,y=+$(prefix+'Y').value||1400,jdn;
+  if(mode==='j'){
+    if(y<1200)y=1200;if(y>1600)y=1600;
+    m=Math.max(1,Math.min(12,m));d=Math.max(1,Math.min(jLen(y,m),d));
+    jdn=j2d(y,m,d);return {jdn:jdn,j:[y,m,d],g:d2g(jdn)};
+  }
+  if(y<1800)y=1800;if(y>2200)y=2200;
+  m=Math.max(1,Math.min(12,m));d=Math.max(1,Math.min(gLen(y,m),d));
+  jdn=g2d(y,m,d);return {jdn:jdn,j:d2j(jdn),g:[y,m,d]};
+}
+function ymdBetween(a,b){
+  var A=d2g(a),B=d2g(b);
+  var y=B[0]-A[0],m=B[1]-A[1],d=B[2]-A[2];
+  if(d<0){m--;var py=(B[1]===1)?B[0]-1:B[0];var pm=(B[1]===1)?12:B[1]-1;d+=gLen(py,pm);}
+  if(m<0){y--;m+=12;}
+  return {y:y,m:m,d:d,days:b-a};
+}
+function nextJB(bj,today){
+  var jy=d2j(today)[0];
+  var c=j2d(jy,bj[1],Math.min(bj[2],jLen(jy,bj[1])));
+  if(c<today)c=j2d(jy+1,bj[1],Math.min(bj[2],jLen(jy+1,bj[1])));
+  return c;
+}
+function nextGB(bg,today){
+  var gy=d2g(today)[0];
+  var c=g2d(gy,bg[1],Math.min(bg[2],gLen(gy,bg[1])));
+  if(c<today)c=g2d(gy+1,bg[1],Math.min(bg[2],gLen(gy+1,bg[1])));
+  return c;
+}
+function rc(html){var d=el('div','rc');d.innerHTML=html;return d;}
+/* بدون انیمیشن تکراری — فقط پاک‌سازی استایل‌های احتمالی */
+function settleCards(host){
+  var kids=host.children,i;
+  for(i=0;i<kids.length;i++){kids[i].style.opacity='';kids[i].style.transform='';kids[i].style.transition='';}
+}
+function computeAge(){
+  var host=$('ageOut');if(!host)return;
+  var b=readForm('b1',calMode.a);
+  var ref=(refMode==='today')?TODAY_JDN:readForm('r1',calMode.a).jdn;
+  if(ref<b.jdn)ref=b.jdn;
+  var a=ymdBetween(b.jdn,ref);
+  var h=jd2isl(b.jdn);
+  host.innerHTML='';
+  var hero=el('div','rc hero-card');
+  hero.innerHTML='<small>سن دقیق تا '+(ref===TODAY_JDN?'امروز':'تاریخ انتخابی')+'</small>'+
+    '<div class="big-age"><div><span class="num">'+fa(a.y)+'</span><i>سال</i></div>'+
+    '<div><span class="num">'+fa(a.m)+'</span><i>ماه</i></div>'+
+    '<div><span class="num">'+fa(a.d)+'</span><i>روز</i></div></div>';
+  host.appendChild(hero);
+  var nb=nextJB(b.j,ref),nbg=nextGB(b.g,ref),dd=nb-ref;
+  host.appendChild(rc('<small>🎂 تولد بعدی (شمسی)</small><b class="num">'+(dd===0?'امروز! 🎉':fa(dd)+' <em>روز</em>')+'</b>'));
+  host.appendChild(rc('<small>🎈 تولد بعدی (میلادی)</small><b class="num">'+fa(nbg-ref)+' <em>روز</em></b>'));
+  host.appendChild(rc('<small>📆 مجموع روزهای زندگی</small><b class="num">'+faN(a.days)+'</b>'));
+  host.appendChild(rc('<small>🗓️ مجموع هفته‌ها</small><b class="num">'+faN(a.days/7)+'</b>'));
+  host.appendChild(rc('<small>🌙 مجموع ماه‌ها</small><b class="num">'+faN(a.days/30.4375)+'</b>'));
+  host.appendChild(rc('<small>⏱️ مجموع ساعت‌ها</small><b class="num">'+faN(a.days*24)+'</b>'));
+  host.appendChild(rc('<small>⏳ مجموع دقیقه‌ها</small><b class="num">'+faN(a.days*1440)+'</b>'));
+  host.appendChild(rc('<small>💓 ضربان قلب (تقریبی)</small><b class="num">'+faN(a.days*1440*72)+'</b>'));
+  host.appendChild(rc('<small>😴 خواب رفته (۸ ساعت/روز)</small><b class="num">'+faN(a.days*8)+' <em>ساعت</em></b>'));
+  host.appendChild(rc('<small>🚶 قدم زده (۶ هزار قدم/روز)</small><b class="num">'+faN(a.days*6000)+'</b>'));
+  host.appendChild(rc('<small>📅 روز هفتهٔ تولد</small><b style="font-size:19px">'+WK[wdFa(b.jdn)]+'</b>'));
+  host.appendChild(rc('<small>♈ برج فلکی</small><b style="font-size:18px">'+ZOD[b.j[1]-1]+'</b>'));
+  host.appendChild(rc('<small>🐉 حیوان سال چینی</small><b style="font-size:20px">'+ANIM[md(b.j[0],12)]+'</b>'));
+  host.appendChild(rc('<small>🌗 فصل تولد</small><b style="font-size:19px">'+SEASON[b.j[1]-1]+'</b>'));
+  host.appendChild(rc('<small>🗺️ معادل شمسی</small><b style="font-size:14px">'+fa(b.j[2])+' '+JM[b.j[1]-1]+' '+fa(b.j[0])+'</b>'));
+  host.appendChild(rc('<small>🌍 معادل میلادی</small><b style="font-size:14px">'+b.g[0]+'/'+pad(b.g[1])+'/'+pad(b.g[2])+'</b>'));
+  host.appendChild(rc('<small>🌙 معادل قمری</small><b style="font-size:14px">'+fa(h[2])+' '+HM[h[1]-1]+' '+fa(h[0])+'</b>'));
+  var pct=Math.min(100,(a.days/(78*365.2425))*100);
+  var bar=el('div','rc');bar.style.gridColumn='1 / -1';
+  bar.innerHTML='<small>🧭 سهمی از میانگین عمر جهانی (۷۸ سال)</small><div class="bar anim"><i style="width:'+pct.toFixed(2)+'%"></i></div>'+
+    '<div class="barlab"><span>'+fa(pct.toFixed(1))+'٪ پیموده شد</span><span>۱۰۰٪</span></div>';
+  host.appendChild(bar);
+  var pctY2=Math.min(100,((ref-j2d(TODAY[0],1,1)+1)/(isLeapJ(TODAY[0])?366:365))*100);
+  var bar2=el('div','rc');bar2.style.gridColumn='1 / -1';
+  bar2.innerHTML='<small>📊 پیشرفت سال جاری '+fa(TODAY[0])+'</small><div class="bar"><i style="width:'+pctY2.toFixed(2)+'%"></i></div>'+
+    '<div class="barlab"><span>از ابتدای فروردین</span><span class="num">'+fa(pctY2.toFixed(1))+'٪</span></div>';
+  host.appendChild(bar2);
+  settleCards(host);
+}
+function computeDiff(){
+  var host=$('diffOut');if(!host)return;
+  var A=readForm('b2',calMode.b),B=readForm('b3',calMode.b);
+  var first=(A.jdn<=B.jdn)?A:B,second=(A.jdn<=B.jdn)?B:A;
+  host.innerHTML='';
+  if(A.jdn===B.jdn){
+    host.appendChild(rc('<small>⚖️ نتیجه</small><b style="font-size:19px">دقیقاً هم‌سن هستند! 🎉</b>'));
+    settleCards(host);return;
+  }
+  var d=ymdBetween(first.jdn,second.jdn);
+  var hero=el('div','rc hero-card');
+  hero.innerHTML='<small>اختلاف سن دو نفر</small>'+
+    '<div class="big-age"><div><span class="num">'+fa(d.y)+'</span><i>سال</i></div>'+
+    '<div><span class="num">'+fa(d.m)+'</span><i>ماه</i></div>'+
+    '<div><span class="num">'+fa(d.d)+'</span><i>روز</i></div></div>';
+  host.appendChild(hero);
+  var olderLabel=(first===A)?'نفر اول':'نفر دوم';
+  var youngerLabel=(first===A)?'نفر دوم':'نفر اول';
+  host.appendChild(rc('<small>🧓 بزرگ‌تر</small><b style="font-size:19px">'+olderLabel+'</b>'));
+  host.appendChild(rc('<small>🧒 کوچک‌تر</small><b style="font-size:19px">'+youngerLabel+'</b>'));
+  host.appendChild(rc('<small>📆 اختلاف به روز</small><b class="num">'+faN(d.days)+'</b>'));
+  host.appendChild(rc('<small>🗓️ اختلاف به هفته</small><b class="num">'+faN(d.days/7)+'</b>'));
+  host.appendChild(rc('<small>🌙 اختلاف به ماه</small><b class="num">'+faN(d.days/30.4375)+'</b>'));
+  host.appendChild(rc('<small>⏱️ اختلاف به ساعت</small><b class="num">'+faN(d.days*24)+'</b>'));
+  var sA=ymdBetween(A.jdn,TODAY_JDN),sB=ymdBetween(B.jdn,TODAY_JDN);
+  host.appendChild(rc('<small>👤 سن نفر اول</small><b class="num">'+fa(sA.y)+' <em>سال و '+fa(sA.m)+' ماه</em></b>'));
+  host.appendChild(rc('<small>👥 سن نفر دوم</small><b class="num">'+fa(sB.y)+' <em>سال و '+fa(sB.m)+' ماه</em></b>'));
+  host.appendChild(rc('<small>➕ جمع سن دو نفر</small><b class="num">'+fa(sA.y+sB.y)+' <em>سال</em></b>'));
+  host.appendChild(rc('<small>📊 میانگین سن</small><b class="num">'+fa(((sA.days+sB.days)/2/365.2425).toFixed(1))+' <em>سال</em></b>'));
+  host.appendChild(rc('<small>🎂 تولد بعدی نفر اول</small><b class="num">'+fa(nextJB(A.j,TODAY_JDN)-TODAY_JDN)+' <em>روز</em></b>'));
+  host.appendChild(rc('<small>🎂 تولد بعدی نفر دوم</small><b class="num">'+fa(nextJB(B.j,TODAY_JDN)-TODAY_JDN)+' <em>روز</em></b>'));
+  host.appendChild(rc('<small>🗓️ روز هفته نفر اول</small><b style="font-size:17px">'+WK[wdFa(A.jdn)]+'</b>'));
+  host.appendChild(rc('<small>🗓️ روز هفته نفر دوم</small><b style="font-size:17px">'+WK[wdFa(B.jdn)]+'</b>'));
+  var ratio=Math.min(100,(d.days/Math.max(1,Math.min(sA.days,sB.days)))*100);
+  var bar=el('div','rc');bar.style.gridColumn='1 / -1';
+  bar.innerHTML='<small>📐 نسبت اختلاف به سن فرد کوچک‌تر</small><div class="bar anim"><i style="width:'+ratio.toFixed(2)+'%"></i></div>'+
+    '<div class="barlab"><span>'+fa(ratio.toFixed(1))+'٪</span><span>۱۰۰٪</span></div>';
+  host.appendChild(bar);
+  var tl=el('div','rc');tl.style.gridColumn='1 / -1';
+  tl.innerHTML='<small>🧾 خلاصهٔ کامل</small><div class="summary">'+
+    '<div><span>تولد نفر اول</span><b>'+fa(A.j[2])+' '+JM[A.j[1]-1]+' '+fa(A.j[0])+' · '+A.g[0]+'/'+pad(A.g[1])+'/'+pad(A.g[2])+'</b></div>'+
+    '<div><span>تولد نفر دوم</span><b>'+fa(B.j[2])+' '+JM[B.j[1]-1]+' '+fa(B.j[0])+' · '+B.g[0]+'/'+pad(B.g[1])+'/'+pad(B.g[2])+'</b></div>'+
+    '<div><span>اختلاف</span><b>'+fa(d.y)+' سال و '+fa(d.m)+' ماه و '+fa(d.d)+' روز = '+faN(d.days)+' روز</b></div>'+
+    '</div>';
+  host.appendChild(tl);
+  settleCards(host);
+}
+(function initAge(){
+  if(!$('b1M'))return;
+  ['b1M','r1M','b2M','b3M'].forEach(function(id){fillMonths(id,'j');});
+  $('b1M').value=6;$('b1Y').value=1375;$('b1D').value=12;
+  $('b2M').value=6;$('b2Y').value=1375;$('b2D').value=12;
+  $('b3M').value=3;$('b3Y').value=1380;$('b3D').value=5;
+  $('r1M').value=TODAY[1];$('r1Y').value=TODAY[0];$('r1D').value=TODAY[2];
+  function segBind(segId,onSwitch){
+    var seg=$(segId);if(!seg)return;
+    for(var i=0;i<seg.children.length;i++){
+      (function(b){
+        b.addEventListener('click',function(){
+          for(var k=0;k<seg.children.length;k++)seg.children[k].classList.toggle('on',seg.children[k]===b);
+          onSwitch(b.getAttribute('data-cal'));
+        });
+      })(seg.children[i]);
+    }
+  }
+  segBind('calSeg1',function(mode){
+    var old=calMode.a;calMode.a=mode;
+    fillMonths('b1M',mode);convertExisting(['b1D','b1M','b1Y'],old,mode);computeAge();
+  });
+  segBind('calSeg2',function(mode){
+    var old=calMode.b;calMode.b=mode;
+    fillMonths('b2M',mode);fillMonths('b3M',mode);
+    convertExisting(['b2D','b2M','b2Y'],old,mode);
+    convertExisting(['b3D','b3M','b3Y'],old,mode);
+    computeDiff();
+  });
+  var rs=$('refSeg1'),q;
+  for(q=0;q<rs.children.length;q++){
+    (function(b){
+      b.addEventListener('click',function(){
+        for(var k=0;k<rs.children.length;k++)rs.children[k].classList.toggle('on',rs.children[k]===b);
+        refMode=b.getAttribute('data-ref');
+        ['r1D','r1M','r1Y'].forEach(function(id){$(id).disabled=(refMode==='today');$(id).style.opacity=refMode==='today'?'0.45':'1';});
+        computeAge();
+      });
+    })(rs.children[q]);
+  }
+  ['r1D','r1M','r1Y'].forEach(function(id){$(id).disabled=true;$(id).style.opacity='0.45';});
+  var tabs=document.querySelectorAll('.tab'),t;
+  for(t=0;t<tabs.length;t++){
+    (function(tb){tb.addEventListener('click',function(){switchTab(tb.getAttribute('data-tab'));});})(tabs[t]);
+  }
+  $('calcAge1').addEventListener('click',computeAge);
+  $('calcDiff').addEventListener('click',computeDiff);
+  ['b1D','b1M','b1Y','r1D','r1M','r1Y'].forEach(function(id){$(id).addEventListener('change',computeAge);});
+  ['b2D','b2M','b2Y','b3D','b3M','b3Y'].forEach(function(id){$(id).addEventListener('change',computeDiff);});
+  computeAge();computeDiff();
+})();
+
+/* ================= 12. DATE MATH ================= */
+var dmMode='j',dm2Mode='j';
+function dmRead(prefix,mode){
+  var d=+$(prefix+'D').value||1,m=+$(prefix+'M').value||1,y=+$(prefix+'Y').value||1400;
+  if(mode==='j'){
+    if(y<1200)y=1200;if(y>1600)y=1600;
+    m=Math.max(1,Math.min(12,m));d=Math.max(1,Math.min(jLen(y,m),d));
+    return j2d(y,m,d);
+  }
+  if(y<1800)y=1800;if(y>2200)y=2200;
+  m=Math.max(1,Math.min(12,m));d=Math.max(1,Math.min(gLen(y,m),d));
+  return g2d(y,m,d);
+}
+function dmCalc(){
+  var base=dmRead('dm',dmMode);
+  var n=parseInt($('dmN').value,10);
+  if(isNaN(n)||n<0)n=0;
+  var unit=$('dmUnit').value,op=$('dmOp').value,sign=(op==='sub')?-1:1,out=base;
+  if(unit==='day')out=base+sign*n;
+  else if(unit==='week')out=base+sign*n*7;
+  else if(unit==='month'){
+    var j=d2j(base),total=(j[0]*12+(j[1]-1))+sign*n;
+    var ny=dv(total,12),nm=md(total,12)+1;
+    if(ny<1200)ny=1200;if(ny>1600)ny=1600;
+    out=j2d(ny,nm,Math.min(j[2],jLen(ny,nm)));
+  } else {
+    var j2=d2j(base),ny2=j2[0]+sign*n;
+    if(ny2<1200)ny2=1200;if(ny2>1600)ny2=1600;
+    out=j2d(ny2,j2[1],Math.min(j2[2],jLen(ny2,j2[1])));
+  }
+  var jf=d2j(out),gf=d2g(out),hf=jd2isl(out);
+  var host=$('dmOut');host.innerHTML='';
+  host.appendChild(rc('<small>📅 نتیجهٔ شمسی</small><b style="font-size:15px">'+WK[wdFa(out)]+' '+fa(jf[2])+' '+JM[jf[1]-1]+' '+fa(jf[0])+'</b>'));
+  host.appendChild(rc('<small>🌍 نتیجهٔ میلادی</small><b class="num" style="font-size:16px">'+gf[0]+'/'+pad(gf[1])+'/'+pad(gf[2])+'</b>'));
+  host.appendChild(rc('<small>🌙 نتیجهٔ قمری</small><b style="font-size:15px">'+fa(hf[2])+' '+HM[hf[1]-1]+' '+fa(hf[0])+'</b>'));
+  host.appendChild(rc('<small>🔢 اختلاف با مبدأ</small><b class="num">'+fa(Math.abs(out-base))+' <em>روز</em></b>'));
+  host.appendChild(rc('<small>🗓️ اختلاف با امروز</small><b class="num">'+fa(out-TODAY_JDN)+' <em>روز</em></b>'));
+  host.appendChild(rc('<small>📅 روز هفتهٔ نتیجه</small><b style="font-size:18px">'+WK[wdFa(out)]+'</b>'));
+  var evs=[],all=dayEvents(out),z;
+  for(z=0;z<all.length;z++){if(all[z].cat!=='هفتگی')evs.push(all[z]);}
+  var evc=el('div','rc');evc.style.gridColumn='1 / -1';
+  evc.innerHTML='<small>🎊 مناسبت‌های روز نتیجه</small>'+(evs.length?
+    '<div class="evtags">'+evs.map(function(e){return '<div class="evtag'+(e.h?' h':'')+'"><i>'+e.i+'</i><div><b>'+e.t+'</b><small>'+e.cat+' · تقویم '+e.src+'</small></div></div>';}).join('')+'</div>'
+    :'<div style="font-size:13px;color:#8a6a48;font-weight:700">این روز مناسبتی ندارد.</div>');
+  host.appendChild(evc);
+
+  var b2=dmRead('dm2',dm2Mode);
+  var lo=Math.min(base,b2),hi=Math.max(base,b2);
+  var dd=ymdBetween(lo,hi);
+  var host2=$('dmOut2');host2.innerHTML='';
+  host2.appendChild(rc('<small>📆 اختلاف کامل</small><b class="num" style="font-size:16px">'+fa(dd.y)+' <em>سال</em> '+fa(dd.m)+' <em>ماه</em> '+fa(dd.d)+' <em>روز</em></b>'));
+  host2.appendChild(rc('<small>🔢 مجموع روزها</small><b class="num">'+faN(dd.days)+'</b>'));
+  host2.appendChild(rc('<small>🗓️ مجموع هفته‌ها</small><b class="num">'+faN(dd.days/7)+'</b>'));
+  host2.appendChild(rc('<small>🌙 مجموع ماه‌ها</small><b class="num">'+faN(dd.days/30.4375)+'</b>'));
+  host2.appendChild(rc('<small>⏱️ مجموع ساعت‌ها</small><b class="num">'+faN(dd.days*24)+'</b>'));
+  host2.appendChild(rc('<small>⏳ مجموع دقیقه‌ها</small><b class="num">'+faN(dd.days*1440)+'</b>'));
+  var weekends=0,workdays=0,holidays=0,k,limit=Math.min(dd.days,20000);
+  for(k=0;k<=limit;k++){
+    var w=wd(lo+k);
+    if(w===4||w===5)weekends++;else workdays++;
+    if(isHoliday(lo+k))holidays++;
+  }
+  host2.appendChild(rc('<small>🛌 روزهای آخر هفته</small><b class="num">'+faN(weekends)+'</b>'));
+  host2.appendChild(rc('<small>💼 روزهای کاری</small><b class="num">'+faN(workdays)+'</b>'));
+  host2.appendChild(rc('<small>🔴 کل تعطیلات</small><b class="num">'+faN(holidays)+'</b>'));
+  host2.appendChild(rc('<small>📍 تاریخ مبدأ</small><b class="num" style="font-size:13px">'+fa(d2j(lo)[2])+' '+JM[d2j(lo)[1]-1]+' '+fa(d2j(lo)[0])+'</b>'));
+  host2.appendChild(rc('<small>📍 تاریخ مقصد</small><b class="num" style="font-size:13px">'+fa(d2j(hi)[2])+' '+JM[d2j(hi)[1]-1]+' '+fa(d2j(hi)[0])+'</b>'));
+  settleCards(host);settleCards(host2);
+}
+(function initDM(){
+  if(!$('dmY'))return;
+  fillMonths('dmM','j');fillMonths('dm2M','j');
+  $('dmY').value=TODAY[0];$('dmM').value=TODAY[1];$('dmD').value=TODAY[2];
+  $('dm2Y').value=TODAY[0];$('dm2M').value=TODAY[1];$('dm2D').value=TODAY[2];
+  $('dmN').value=30;
+  var dmSeg=$('dmCalSeg'),i;
+  for(i=0;i<dmSeg.children.length;i++){
+    (function(b){
+      b.addEventListener('click',function(){
+        for(var k=0;k<dmSeg.children.length;k++)dmSeg.children[k].classList.toggle('on',dmSeg.children[k]===b);
+        var old=dmMode;dmMode=b.getAttribute('data-cal');
+        fillMonths('dmM',dmMode);convertExisting(['dmD','dmM','dmY'],old,dmMode);dmCalc();
+      });
+    })(dmSeg.children[i]);
+  }
+  var dmSeg2=$('dmCalSeg2'),q;
+  for(q=0;q<dmSeg2.children.length;q++){
+    (function(b){
+      b.addEventListener('click',function(){
+        for(var k=0;k<dmSeg2.children.length;k++)dmSeg2.children[k].classList.toggle('on',dmSeg2.children[k]===b);
+        var old=dm2Mode;dm2Mode=b.getAttribute('data-cal');
+        fillMonths('dm2M',dm2Mode);convertExisting(['dm2D','dm2M','dm2Y'],old,dm2Mode);dmCalc();
+      });
+    })(dmSeg2.children[q]);
+  }
+  var dmt=null;
+  ['dmN','dmUnit','dmOp','dmD','dmM','dmY','dm2D','dm2M','dm2Y'].forEach(function(id){
+    $(id).addEventListener('input',function(){clearTimeout(dmt);dmt=setTimeout(dmCalc,160);});
+    $(id).addEventListener('change',dmCalc);
+  });
+  $('dmCalcBtn').addEventListener('click',dmCalc);
+  dmCalc();
+})();
+
+/* ================= 13. YEAR VIEW ================= */
+function paintYear(){
+  var y=+$('yiYear').value;
+  if(!y||y<1200||y>1600)return;
+  var leap=isLeapJ(y),days=leap?366:365;
+  var nowruz=j2d(y,1,1),ng=d2g(nowruz),i,jdn;
+  var t=$('yiTitle');if(t)t.textContent='سال '+fa(y)+' هجری شمسی';
+  var s=$('yiSub');if(s)s.textContent=(leap?'کبیسه · ۳۶۶ روز':'عادی · ۳۶۵ روز')+' · حیوان سال: '+ANIM[md(y,12)];
+  var evCount=0,holCount=0,fridays=0,holMap={};
+  for(i=0;i<days;i++){
+    jdn=nowruz+i;
+    var evs=dayEvents(jdn),hasHol=false,k;
+    for(k=0;k<evs.length;k++){
+      if(evs[k].cat!=='هفتگی')evCount++;
+      if(evs[k].h)hasHol=true;
+    }
+    var isH=hasHol||wd(jdn)===5;
+    holMap[jdn]=isH;
+    if(isH)holCount++;
+    if(wd(jdn)===5)fridays++;
+  }
+  var host=$('yiOut');host.innerHTML='';
+  host.appendChild(rc('<small>🗓️ تعداد روزهای سال</small><b class="num">'+fa(days)+'</b>'));
+  host.appendChild(rc('<small>✨ کبیسه؟</small><b style="font-size:16px;color:'+(leap?'#b8331c':'#6b4527')+'">'+(leap?'بله · اسفند ۳۰ روزه':'خیر · اسفند ۲۹ روزه')+'</b>'));
+  host.appendChild(rc('<small>🌸 نوروز برابر است با</small><b class="num" style="font-size:16px">'+ng[0]+'/'+pad(ng[1])+'/'+pad(ng[2])+'</b>'));
+  host.appendChild(rc('<small>🐉 حیوان سال چینی</small><b style="font-size:20px">'+ANIM[md(y,12)]+'</b>'));
+  host.appendChild(rc('<small>🌙 سال قمری معادل</small><b class="num" style="font-size:18px">'+fa(jd2isl(nowruz)[0])+' — '+fa(jd2isl(j2d(y,12,jLen(y,12)))[0])+'</b>'));
+  host.appendChild(rc('<small>🎊 تعداد مناسبت‌ها</small><b class="num">'+fa(evCount)+'</b>'));
+  host.appendChild(rc('<small>🔴 روزهای تعطیل</small><b class="num">'+fa(holCount)+'</b>'));
+  host.appendChild(rc('<small>🕌 تعداد جمعه‌ها</small><b class="num">'+fa(fridays)+'</b>'));
+  host.appendChild(rc('<small>💼 روزهای کاری</small><b class="num">'+fa(days-holCount)+'</b>'));
+  settleCards(host);
+
+  var tbl=$('yiMonths'),mh='';
+  for(i=1;i<=12;i++){
+    var L=jLen(y,i);
+    mh+='<div class="mrow2"><span class="num">'+fa(i)+'</span><b>'+JM[i-1]+'</b><em class="num">'+fa(L)+' روز</em>'+
+      '<div class="mbar"><i style="width:'+((L/31)*100).toFixed(1)+'%"></i></div></div>';
+  }
+  tbl.innerHTML=mh;
+
+  var wall=$('yiWall');
+  wall.innerHTML='';
+  for(i=1;i<=12;i++){
+    var box=el('div','wallm');
+    var head=el('h5');
+    head.innerHTML='<span>'+JM[i-1]+' '+fa(y)+'</span><em class="num">'+fa(jLen(y,i))+' روز</em>';
+    box.appendChild(head);
+    var firstM=j2d(y,i,1),leadM=wdFa(firstM),lenM=jLen(y,i),gh2='',p;
+    WKS.forEach(function(n){gh2+='<div class="wh">'+n+'</div>';});
+    for(p=0;p<leadM;p++)gh2+='<div></div>';
+    for(p=1;p<=lenM;p++){
+      var jx=firstM+p-1,cls='';
+      if(holMap[jx])cls+=' hol';
+      if(jx===TODAY_JDN)cls+=' cur';
+      gh2+='<div class="'+cls.replace(/^\s+/,'')+'" data-jdn="'+jx+'">'+fa(p)+'</div>';
+    }
+    var grid=el('div','wgrid');
+    grid.innerHTML=gh2;
+    box.appendChild(grid);
+    (function(mi){
+      head.addEventListener('click',function(){
+        CAL.y=y;CAL.m=mi;CAL.sel=j2d(y,mi,1);renderCal();
+        $('calendar').scrollIntoView({behavior:'smooth'});
+      });
+    })(i);
+    wall.appendChild(box);
+  }
+  wall.onclick=function(e){
+    var t=e.target;
+    while(t&&t!==wall){
+      if(t.getAttribute&&t.getAttribute('data-jdn')){jumpTo(parseInt(t.getAttribute('data-jdn'),10));return;}
+      t=t.parentNode;
+    }
+  };
+}
+(function initYear(){
+  if(!$('yiYear'))return;
+  var y;
+  for(y=TODAY[0]-20;y<=TODAY[0]+20;y++)$('yiYear').appendChild(new Option(fa(y),y));
+  $('yiYear').value=TODAY[0];
+  $('yiYear').addEventListener('change',paintYear);
+  $('yiPrev').addEventListener('click',function(){var v=+$('yiYear').value-1;if(v>=TODAY[0]-20){$('yiYear').value=v;paintYear();}});
+  $('yiNext').addEventListener('click',function(){var v=+$('yiYear').value+1;if(v<=TODAY[0]+20){$('yiYear').value=v;paintYear();}});
+  paintYear();
+})();
+
+/* ================= 14. MODAL ================= */
+var modalJdn=TODAY_JDN;
+function openDay(jdn){
+  modalJdn=jdn;
+  var bd=$('backdrop');if(!bd)return;
+  var j=d2j(jdn),g=d2g(jdn),h=jd2isl(jdn),i;
+  var isToday=(jdn===TODAY_JDN);
+  $('mTitle').textContent=(isToday?'امروز · ':'')+WK[wdFa(jdn)]+' '+fa(j[2])+' '+JM[j[1]-1]+' '+fa(j[0]);
+  $('mSub').textContent=g[0]+' '+GM_EN[g[1]-1]+' '+g[2]+'  ·  '+fa(h[2])+' '+HM[h[1]-1]+' '+fa(h[0])+' هـ.ق';
+  var evs=dayEvents(jdn),box=$('mEvents');
+  if(!evs.length)box.innerHTML='<div class="evtag"><i>🌤️</i><div><b>روز عادی</b><small>مناسبتی ثبت نشده است</small></div></div>';
+  else{
+    var eh='';
+    evs.forEach(function(e){
+      eh+='<div class="evtag'+(e.h?' h':'')+'"><i>'+e.i+'</i><div><b>'+e.t+'</b><small>'+
+        (e.h?'تعطیل رسمی · ':'')+e.cat+' · تقویم '+e.src+'</small></div></div>';
+    });
+    box.innerHTML=eh;
+  }
+  var facts=[
+    ['تاریخ شمسی',fa(j[2])+' '+JM[j[1]-1]+' '+fa(j[0])],
+    ['تاریخ میلادی',fa(g[2])+' '+GM[g[1]-1]+' '+fa(g[0])],
+    ['تاریخ قمری',fa(h[2])+' '+HM[h[1]-1]+' '+fa(h[0])],
+    ['روز هفته',WK[wdFa(jdn)]],
+    ['فصل',SEASON[j[1]-1]],
+    ['برج فلکی',ZOD[j[1]-1]],
+    ['حیوان سال چینی',ANIM[md(j[0],12)]],
+    ['وضعیت تعطیلی',isHoliday(jdn)?'تعطیل 🔴':'روز کاری'],
+    ['شمارهٔ روز سال',fa(jdn-j2d(j[0],1,1)+1)+' از '+fa(isLeapJ(j[0])?366:365)],
+    ['شمارهٔ هفتهٔ سال',fa(Math.ceil((jdn-j2d(j[0],1,1)+1)/7))],
+    ['روز مانده از سال',fa(j2d(j[0],12,jLen(j[0],12))-jdn)],
+    ['عدد روز جولیان',fa(jdn)],
+    ['ISO 8601',g[0]+'-'+pad(g[1])+'-'+pad(g[2])]
+  ];
+  var fh='';
+  facts.forEach(function(f){fh+='<div class="mrow"><span>'+f[0]+'</span><b class="num">'+f[1]+'</b></div>';});
+  $('mFacts').innerHTML=fh;
+  $('gMonthTitle').textContent='🌍 '+GM[g[1]-1]+' '+fa(g[0])+' · '+GM_EN[g[1]-1]+' '+g[0];
+  var gh='';
+  WKS.forEach(function(n){gh+='<div class="gh">'+n+'</div>';});
+  $('gCalHead').innerHTML=gh;
+  var firstG=g2d(g[0],g[1],1),lead=wdFa(firstG),glen=gLen(g[0],g[1]),gg='';
+  for(i=0;i<lead;i++)gg+='<div class="gc"></div>';
+  for(i=1;i<=glen;i++){
+    var gjdn=firstG+i-1,cls='gc';
+    if(wd(gjdn)===0)cls+=' sun';
+    if(gEvents(g[0],g[1],i).length)cls+=' ev';
+    if(i===g[2])cls+=' hit';
+    gg+='<div class="'+cls+'" data-jdn="'+gjdn+'">'+fa(i)+'</div>';
+  }
+  var ggEl=$('gCalGrid');
+  ggEl.innerHTML=gg;
+  ggEl.onclick=function(e){
+    var t=e.target;
+    while(t&&t!==ggEl){
+      if(t.getAttribute&&t.getAttribute('data-jdn')){
+        var v=parseInt(t.getAttribute('data-jdn'),10);
+        CAL.y=d2j(v)[0];CAL.m=d2j(v)[1];CAL.sel=v;renderCal();openDay(v);return;
+      }
+      t=t.parentNode;
+    }
+  };
+  var diff=jdn-TODAY_JDN,ad=Math.abs(diff);
+  var nz=j2d(j[0],1,1);if(nz<=jdn)nz=j2d(j[0]+1,1,1);
+  var ageRow=ymdBetween(Math.min(jdn,TODAY_JDN),Math.max(jdn,TODAY_JDN));
+  var rows=[
+    ['نسبت به امروز',diff===0?'امروز':(diff>0?fa(ad)+' روز در آینده':fa(ad)+' روز در گذشته')],
+    ['معادل هفته',fa((ad/7).toFixed(1))+' هفته'],
+    ['معادل ماه',fa((ad/30.4375).toFixed(1))+' ماه'],
+    ['معادل سال',fa((ad/365.2425).toFixed(2))+' سال'],
+    ['تا نوروز بعدی',fa(nz-jdn)+' روز'],
+    ['تا پایان سال شمسی',fa(j2d(j[0],12,jLen(j[0],12))-jdn)+' روز'],
+    ['تا پایان سال میلادی',fa(g2d(g[0],12,31)-jdn)+' روز'],
+    ['فاصلهٔ کامل با امروز',fa(ageRow.y)+' سال و '+fa(ageRow.m)+' ماه و '+fa(ageRow.d)+' روز']
+  ];
+  var dh='';
+  rows.forEach(function(f){dh+='<div class="mrow"><span>'+f[0]+'</span><b class="num">'+f[1]+'</b></div>';});
+  $('mDist').innerHTML=dh;
+  bd.classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  var bd=$('backdrop');if(!bd)return;
+  bd.classList.remove('on');document.body.style.overflow='';
+}
+(function initModal(){
+  if(!$('closeModal'))return;
+  $('closeModal').addEventListener('click',closeModal);
+  var mc=$('mClose2');if(mc)mc.addEventListener('click',closeModal);
+  $('backdrop').addEventListener('click',function(e){if(e.target===this)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+  $('mPrev').addEventListener('click',function(){var n=modalJdn-1;CAL.y=d2j(n)[0];CAL.m=d2j(n)[1];CAL.sel=n;renderCal();openDay(n);});
+  $('mNext').addEventListener('click',function(){var n=modalJdn+1;CAL.y=d2j(n)[0];CAL.m=d2j(n)[1];CAL.sel=n;renderCal();openDay(n);});
+  $('mSetBirth').addEventListener('click',function(){
+    var j=d2j(modalJdn),seg=$('calSeg1'),i;
+    if(seg){for(i=0;i<seg.children.length;i++)seg.children[i].classList.toggle('on',seg.children[i].getAttribute('data-cal')==='j');}
+    calMode.a='j';fillMonths('b1M','j');
+    $('b1Y').value=j[0];$('b1M').value=j[1];$('b1D').value=j[2];
+    closeModal();switchTab('one');computeAge();
+    $('age').scrollIntoView({behavior:'smooth'});
+  });
+})();
+
+})();
+</script>
+</body>
+</html>
